@@ -71,31 +71,31 @@
   "schedule": [
     {
       "period": "1",
-      "blockXTitle": "No SMCS Block",
-      "blockXRoom": "",
-      "blockYTitle": "No SMCS Block",
-      "blockYRoom": ""
+      "blockXTitle": "Adv. Science 3: ESS",
+      "blockXRoom": "1708 Kingman",
+      "blockYTitle": "Algorithms & Data Structures",
+      "blockYRoom": "1702 Hallisey"
     },
     {
       "period": "2",
-      "blockXTitle": "No SMCS Block",
-      "blockXRoom": "",
-      "blockYTitle": "No SMCS Block",
-      "blockYRoom": ""
+      "blockXTitle": "Adv. Science 4: Biology",
+      "blockXRoom": "2614 Yu",
+      "blockYTitle": "Adv. Science 3: ESS",
+      "blockYRoom": "1708 Kingman"
     },
     {
       "period": "3",
-      "blockXTitle": "No SMCS Block",
-      "blockXRoom": "",
-      "blockYTitle": "No SMCS Block",
-      "blockYRoom": ""
+      "blockXTitle": "Foundations of Technology",
+      "blockXRoom": "1620 Lees",
+      "blockYTitle": "Adv. Science 4: Biology",
+      "blockYRoom": "2614 Yu"
     },
     {
       "period": "4",
-      "blockXTitle": "No SMCS Block",
-      "blockXRoom": "",
-      "blockYTitle": "No SMCS Block",
-      "blockYRoom": ""
+      "blockXTitle": "Algorithms & Data Structures",
+      "blockXRoom": "1702 Hallisey",
+      "blockYTitle": " Foundations of Technology",
+      "blockYRoom": "1620 Lees"
     }
   ],
   "blockXMembers": [
