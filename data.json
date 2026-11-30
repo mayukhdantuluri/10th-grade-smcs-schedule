@@ -53,6 +53,11 @@
       "expiresAt": "2026-12-04 12:00:00"
     },
     {
+      "title": "Adv. Science 3: ESS",
+      "detail": "ESS will be in Mr. Lees' room on November 30, December 1 and December 2.",
+      "expiresAt": "2026-12-02 11:30:00"
+    },
+    {
       "title": "Algorithms & Data Structures",
       "detail": "There is a Not-a-Quiz on 2.9 in class on December 1.",
       "expiresAt": "2026-12-01 11:05:00"
@@ -74,14 +79,14 @@
       "blockXTitle": "Adv. Science 3: ESS",
       "blockXRoom": "1708 Kingman",
       "blockYTitle": "Algorithms & Data Structures",
-      "blockYRoom": "1702 Hallisey"
+      "blockYRoom": "1620 Lees"
     },
     {
       "period": "2",
       "blockXTitle": "Adv. Science 4: Biology",
       "blockXRoom": "2614 Yu",
       "blockYTitle": "Adv. Science 3: ESS",
-      "blockYRoom": "1708 Kingman"
+      "blockYRoom": "1620 Lees"
     },
     {
       "period": "3",
