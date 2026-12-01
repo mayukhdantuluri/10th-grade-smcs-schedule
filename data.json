@@ -60,22 +60,22 @@
     {
       "title": "Algorithms & Data Structures",
       "detail": "There is a Not-a-Quiz on 2.9 in class on December 1.",
-      "expiresAt": "2026-12-01 11:05:00"
-    },
-    {
-      "title": "Algorithms & Data Structures",
-      "detail": "There is a Not-a-Quiz on 2.10 in class on December 2.",
       "expiresAt": "2026-12-02 11:30:00"
     },
     {
       "title": "Algorithms & Data Structures",
-      "detail": "There is a Not-a-Quiz on 2.11 in class on December 3.",
+      "detail": "There is a Not-a-Quiz on 2.10 in class on December 3.",
       "expiresAt": "2026-12-03 11:05:00"
     },
     {
       "title": "Adv. Science 4: Biology",
       "detail": "The Muscular & Nervous Systems quiz is on December 3 in class. There are 18 MCQs and 3 FRQs for a total of 30 points. It is reassessable.",
       "expiresAt": "2026-12-03 11:05:00"
+    },
+    {
+      "title": "Algorithms & Data Structures",
+      "detail": "The Unit 2 Test is on December 10.",
+      "expiresAt": "2026-12-10 11:05:00"
     }
   ],
   "schedule": [
