@@ -2,14 +2,6 @@
   "forceNoSchool": false,
   "noSchoolDates": [
     {
-      "date": "2026-11-26",
-      "reason": "Happy Thanksgiving"
-    },
-    {
-      "date": "2026-11-27",
-      "reason": "Black Friday"
-    },
-    {
       "date": "2026-12-24",
       "reason": "Winter Break (Christmas Eve)"
     },
@@ -49,12 +41,17 @@
   "announcements": [
     {
       "title": "Adv. Science 3: ESS",
-      "detail": "Mr. Kingman is out all week in Kuala Lumpur.",
-      "expiresAt": "2026-12-04 12:00:00"
+      "detail": "Finish the Rover Instrument Poster by start of class December 7.",
+      "expiresAt": "2026-12-07 11:05:00"
     },
     {
-      "title": "Adv. Science 3: ESS",
-      "detail": "Finish the Rover Instrument Poster by start of class December 7.",
+      "title": "Foundations of Technology",
+      "detail": "Mr. Lees is out December 7, which is the last day to work on the Falcon Wing building.",
+      "expiresAt": "2026-12-07 11:05:00"
+    },
+    {
+      "title": "Foundations of Technology",
+      "detail": "The Falcon Wing Olympics are on December 8, which will likely have a double period.",
       "expiresAt": "2026-12-07 11:05:00"
     },
     {
