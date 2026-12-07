@@ -40,28 +40,13 @@
   ],
   "announcements": [
     {
-      "title": "Adv. Science 3: ESS",
-      "detail": "Finish the Rover Instrument Poster by start of class December 7.",
-      "expiresAt": "2026-12-07 11:05:00"
-    },
-    {
       "title": "Foundations of Technology",
-      "detail": "Mr. Lees is out December 7, which is the last day to work on the Falcon Wing building.",
-      "expiresAt": "2026-12-07 11:05:00"
+      "detail": "The Falcon Wing Olympics will be on December 8 in the FOT room.",
+      "expiresAt": "2026-12-08 11:05:00"
     },
     {
       "title": "Adv. Science 4: Biology",
-      "detail": "Ms. Hallisey is out December 7, study for the Unit 2 Test on December 10.",
-      "expiresAt": "2026-12-07 11:05:00"
-    },
-    {
-      "title": "Foundations of Technology",
-      "detail": "The Falcon Wing Olympics are on December 8, which will likely have a double period.",
-      "expiresAt": "2026-12-07 11:05:00"
-    },
-    {
-      "title": "Adv. Science 4: Biology",
-      "detail": "Nice work on the Biology quiz on Muscular & Nervous systems. Reassessments will be December 8 in lunch.",
+      "detail": "Nice work on the Biology quiz on Muscular & Nervous systems. Reassessments will be December 8 in lunch unless you ask for a different date.",
       "expiresAt": "2026-12-08 12:00:00"
     },
     {
@@ -75,27 +60,27 @@
       "period": "1",
       "blockXTitle": "Algorithms & Data Structures",
       "blockXRoom": "1702 Hallisey",
-      "blockYTitle": "Foundations of Technology",
-      "blockYRoom": "1620 Lees"
+      "blockYTitle": "Falcon Wing Olympics",
+      "blockYRoom": "1620 Lees & Yu"
     },
     {
       "period": "2",
-      "blockXTitle": "Adv. Science 4: Biology",
-      "blockXRoom": "2614 Yu",
-      "blockYTitle": "Adv. Science 3: ESS",
-      "blockYRoom": "1620 Kingman"
+      "blockXTitle": "Adv. Science 3: ESS",
+      "blockXRoom": "1708 Kingman",
+      "blockYTitle": "Falcon Wing Olympics",
+      "blockYRoom": "1620 Lees & Yu"
     },
     {
       "period": "3",
-      "blockXTitle": "Adv. Science 3: ESS",
-      "blockXRoom": "1620 Kingman",
-      "blockYTitle": "Adv. Science 4: Biology",
-      "blockYRoom": "2614 Yu"
+      "blockXTitle": "Falcon Wing Olympics",
+      "blockXRoom": "1620 Lees & Yu",
+      "blockYTitle": "Adv. Science 3: ESS",
+      "blockYRoom": "1708 Kingman"
     },
     {
       "period": "4",
-      "blockXTitle": "Foundations of Technology",
-      "blockXRoom": "1620 Lees",
+      "blockXTitle": "Falcon Wing Olympics",
+      "blockXRoom": "1620 Lees & Yu",
       "blockYTitle": "Algorithms & Data Structures",
       "blockYRoom": "1702 Hallisey"
     }
