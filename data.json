@@ -40,19 +40,24 @@
   ],
   "announcements": [
     {
-      "title": "Foundations of Technology",
-      "detail": "The Falcon Wing Olympics will be on December 8 in the FOT room.",
-      "expiresAt": "2026-12-08 11:05:00"
-    },
-    {
       "title": "Adv. Science 4: Biology",
       "detail": "Nice work on the Biology quiz on Muscular & Nervous systems. Reassessments will be December 8 in lunch unless you ask for a different date.",
       "expiresAt": "2026-12-08 12:00:00"
     },
     {
       "title": "Algorithms & Data Structures",
-      "detail": "The Unit 2 Test is on December 10.",
-      "expiresAt": "2026-12-10 11:05:00"
+      "detail": "The Unit 2 Test - MCQ Section is on December 10, while the FRQ Section is on December 15.",
+      "expiresAt": "2026-12-15 08:35:00"
+    },
+    {
+      "title": "Foundations of Technology",
+      "detail": "The Falcon Wing Presentations are on December 14 & 16 in class. Prepare well, get some fancy clothes, read the guidelines on Mr. Yu's Canvas page, and practice.",
+      "expiresAt": "2026-12-16 11:30:00"
+    },
+    {
+      "title": "SMCS 2029 News",
+      "detail": "SMCS Class of 2027 Symposium will be on December 15 & 17. You will be required to attend for Periods 2-4, but 5 & 6 are up to your teachers.",
+      "expiresAt": "2026-12-17 13:40:00"
     }
   ],
   "schedule": [
