@@ -40,11 +40,6 @@
   ],
   "announcements": [
     {
-      "title": "Adv. Science 4: Biology",
-      "detail": "Nice work on the Biology quiz on Muscular & Nervous systems. Reassessments will be December 8 in lunch unless you ask for a different date.",
-      "expiresAt": "2026-12-08 12:00:00"
-    },
-    {
       "title": "Algorithms & Data Structures",
       "detail": "The Unit 2 Test - MCQ Section is on December 10, while the FRQ Section is on December 15.",
       "expiresAt": "2026-12-15 08:35:00"
@@ -65,27 +60,27 @@
       "period": "1",
       "blockXTitle": "Algorithms & Data Structures",
       "blockXRoom": "1702 Hallisey",
-      "blockYTitle": "Falcon Wing Olympics",
-      "blockYRoom": "1620 Lees & Yu"
+      "blockYTitle": "Foundations of Technology",
+      "blockYRoom": "1620 Lees"
     },
     {
       "period": "2",
-      "blockXTitle": "Adv. Science 3: ESS",
-      "blockXRoom": "1708 Kingman",
-      "blockYTitle": "Falcon Wing Olympics",
-      "blockYRoom": "1620 Lees & Yu"
-    },
-    {
-      "period": "3",
-      "blockXTitle": "Falcon Wing Olympics",
-      "blockXRoom": "1620 Lees & Yu",
+      "blockXTitle": "Foundations of Technology",
+      "blockXRoom": "1620 Lees",
       "blockYTitle": "Adv. Science 3: ESS",
       "blockYRoom": "1708 Kingman"
     },
     {
+      "period": "3",
+      "blockXTitle": "Adv. Science 3: ESS",
+      "blockXRoom": "1708 Kingman",
+      "blockYTitle": "Adv. Science 4: Biology",
+      "blockYRoom": "2614 Yu"
+    },
+    {
       "period": "4",
-      "blockXTitle": "Falcon Wing Olympics",
-      "blockXRoom": "1620 Lees & Yu",
+      "blockXTitle": "Adv. Science 4: Biology",
+      "blockXRoom": "2614 Yu",
       "blockYTitle": "Algorithms & Data Structures",
       "blockYRoom": "1702 Hallisey"
     }
