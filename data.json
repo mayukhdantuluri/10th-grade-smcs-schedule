@@ -41,7 +41,7 @@
   "announcements": [
     {
       "title": "Algorithms & Data Structures",
-      "detail": "The Unit 2 Test - MCQ Section is on December 10, while the FRQ Section is on December 15.",
+      "detail": "The Unit 2 Test MCQ Section is on December 10, while the FRQ Section is on December 15.",
       "expiresAt": "2026-12-15 08:35:00"
     },
     {
@@ -68,12 +68,12 @@
       "blockXTitle": "Foundations of Technology",
       "blockXRoom": "1620 Lees",
       "blockYTitle": "Adv. Science 3: ESS",
-      "blockYRoom": "1702 Kingman"
+      "blockYRoom": "1708 Kingman"
     },
     {
       "period": "3",
       "blockXTitle": "Adv. Science 3: ESS",
-      "blockXRoom": "1702 Kingman",
+      "blockXRoom": "1708 Kingman",
       "blockYTitle": "Adv. Science 4: Biology",
       "blockYRoom": "2614 Yu"
     },
