@@ -56,7 +56,7 @@
     },
     {
       "title": "SMCS 2029 News",
-      "detail": "\"New blocks starting December 18\" - Mr. Lees probably",
+      "detail": "\"New blocks starting December 18.\" - Mr. Lees probably.",
       "expiresAt": "2026-12-18 11:05:00"
     }
   ],
@@ -65,27 +65,27 @@
       "period": "1",
       "blockXTitle": "Algorithms & Data Structures",
       "blockXRoom": "1702 Hallisey",
-      "blockYTitle": "Foundations of Technology",
-      "blockYRoom": "1620 Lees"
+      "blockYTitle": "Falcon Wing Presentations",
+      "blockYRoom": "1620 Lees & Yu"
     },
     {
       "period": "2",
-      "blockXTitle": "Adv. Science 4: Biology",
-      "blockXRoom": "2614 Yu",
+      "blockXTitle": "Adv. Science 3: ESS",
+      "blockXRoom": "1708 Kingman",
+      "blockYTitle": "Falcon Wing Presentations",
+      "blockYRoom": "1620 Lees & Yu"
+    },
+    {
+      "period": "3",
+      "blockXTitle": "Falcon Wing Presentations",
+      "blockXRoom": "1620 Lees & Yu",
       "blockYTitle": "Adv. Science 3: ESS",
       "blockYRoom": "1708 Kingman"
     },
     {
-      "period": "3",
-      "blockXTitle": "Adv. Science 3: ESS",
-      "blockXRoom": "1708 Kingman",
-      "blockYTitle": "Adv. Science 4: Biology",
-      "blockYRoom": "2614 Yu"
-    },
-    {
       "period": "4",
-      "blockXTitle": "Foundations of Technology",
-      "blockXRoom": "1620 Lees",
+      "blockXTitle": "Falcon Wing Presentations",
+      "blockXRoom": "1620 Lees & Yu",
       "blockYTitle": "Algorithms & Data Structures",
       "blockYRoom": "1702 Hallisey"
     }
