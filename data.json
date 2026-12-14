@@ -68,31 +68,31 @@
   "schedule": [
     {
       "period": "1",
-      "blockXTitle": "Algorithms & Data Structures",
-      "blockXRoom": "1702 Hallisey",
-      "blockYTitle": "Falcon Wing Presentations",
-      "blockYRoom": "1620 Lees & Yu"
+      "blockXTitle": "Algorithms & Data Structures (Unit 2 FRQ)",
+      "blockXRoom": "Room TBD",
+      "blockYTitle": "Algorithms & Data Structures (Unit 2 FRQ)",
+      "blockYRoom": "Room TBD"
     },
     {
       "period": "2",
-      "blockXTitle": "Adv. Science 3: ESS",
-      "blockXRoom": "1708 Kingman",
-      "blockYTitle": "Falcon Wing Presentations",
-      "blockYRoom": "1620 Lees & Yu"
+      "blockXTitle": "SMCS 2027 Symposium",
+      "blockXRoom": "2614, 2620, or SMCS Hub",
+      "blockYTitle": "SMCS 2027 Symposium",
+      "blockYRoom": "2614, 2620, or SMCS Hub"
     },
     {
       "period": "3",
-      "blockXTitle": "Falcon Wing Presentations",
-      "blockXRoom": "1620 Lees & Yu",
-      "blockYTitle": "Adv. Science 3: ESS",
-      "blockYRoom": "1708 Kingman"
+      "blockXTitle": "SMCS 2027 Symposium",
+      "blockXRoom": "2614, 2620, or SMCS Hub",
+      "blockYTitle": "SMCS 2027 Symposium",
+      "blockYRoom": "2614, 2620, or SMCS Hub"
     },
     {
       "period": "4",
-      "blockXTitle": "Falcon Wing Presentations",
-      "blockXRoom": "1620 Lees & Yu",
-      "blockYTitle": "Algorithms & Data Structures",
-      "blockYRoom": "1702 Hallisey"
+      "blockXTitle": "SMCS 2027 Symposium",
+      "blockXRoom": "2614, 2620, or SMCS Hub",
+      "blockYTitle": "SMCS 2027 Symposium",
+      "blockYRoom": "2614, 2620, or SMCS Hub"
     }
   ],
   "blockXMembers": [
