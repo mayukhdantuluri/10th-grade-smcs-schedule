@@ -53,31 +53,31 @@
   "schedule": [
     {
       "period": "1",
+      "blockXTitle": "Adv. Science 3: ESS",
+      "blockXRoom": "1708 Kingman",
+      "blockYTitle": "Adv. Science 4: Biology",
+      "blockYRoom": "2614 Yu"
+    },
+    {
+      "period": "2",
+      "blockXTitle": "Algorithms & Data Structures",
+      "blockXRoom": "1702 Hallisey",
+      "blockYTitle": "Adv. Science 3: ESS",
+      "blockYRoom": "1708 Kingman"
+    },
+    {
+      "period": "3",
       "blockXTitle": "Foundations of Technology",
       "blockXRoom": "1620 Lees",
       "blockYTitle": "Algorithms & Data Structures",
       "blockYRoom": "1702 Hallisey"
     },
     {
-      "period": "2",
-      "blockXTitle": "SMCS 2027 Symposiums",
-      "blockXRoom": "2614, 2620, or SMCS Hub",
-      "blockYTitle": "SMCS 2027 Symposiums",
-      "blockYRoom": "2614, 2620, or SMCS Hub"
-    },
-    {
-      "period": "3",
-      "blockXTitle": "SMCS 2027 Symposiums",
-      "blockXRoom": "2614, 2620, or SMCS Hub",
-      "blockYTitle": "SMCS 2027 Symposiums",
-      "blockYRoom": "2614, 2620, or SMCS Hub"
-    },
-    {
       "period": "4",
-      "blockXTitle": "SMCS 2027 Symposiums",
-      "blockXRoom": "2614, 2620, or SMCS Hub",
-      "blockYTitle": "SMCS 2027 Symposiums",
-      "blockYRoom": "2614, 2620, or SMCS Hub"
+      "blockXTitle": "Adv. Science 4: Biology",
+      "blockXRoom": "2614 Yu",
+      "blockYTitle": "Foundations of Technology",
+      "blockYRoom": "1620 Lees"
     }
   ],
   "blockXMembers": [
