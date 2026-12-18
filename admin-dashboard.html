@@ -5,955 +5,504 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PHS SMCS 2029 - Admin Dashboard</title>
     <link rel="icon" type="image/png" href="admin-favicon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: #000; color: #fff; font-family: 'Roboto', sans-serif; padding: 30px 15px; max-width: 1100px; margin: 0 auto; }
+        h1 { text-align: center; font-size: 2.8rem; font-weight: 900; color: #fff; text-shadow: 0 0 10px #ff1a1a, 0 0 20px #ff0000; margin-bottom: 25px; }
+        h3 { color: #ff3333; margin-bottom: 15px; font-size: 1.3rem; }
+        .card { background: rgba(20, 20, 20, 0.95); border: 2px solid #ffffff; border-radius: 16px; padding: 25px; margin-bottom: 25px; box-shadow: 0 8px 32px rgba(0,0,0,0.8); }
+        label { display: block; margin-top: 10px; font-weight: 700; color: #ff9999; font-size: 0.9rem; }
+        input, select, textarea { width: 100%; padding: 10px; margin-top: 5px; background: #0a0a0a; color: #fff; border: 1px solid #444; border-radius: 8px; font-family: inherit; font-size: 0.95rem; }
+        input:focus, select:focus, textarea:focus { border-color: #ff1a1a; outline: none; box-shadow: 0 0 8px rgba(255,26,26,0.4); }
+        textarea { height: 65px; resize: vertical; }
 
-        body {
-            background-color: #000000;
-            color: #ffffff;
-            font-family: 'Roboto', sans-serif;
-            min-height: 100vh;
-            padding: 28px 20px 70px;
-        }
+        .toggle-group { display: flex; align-items: center; gap: 12px; margin-top: 10px; background: rgba(0,0,0,0.5); padding: 12px; border-radius: 8px; border: 1px solid #333; }
+        .toggle-group input[type="checkbox"] { width: 22px; height: 22px; accent-color: #b80d19; cursor: pointer; }
+        .toggle-group label { margin-top: 0; color: #fff; font-size: 1.05rem; cursor: pointer; }
 
-        .container {
-            max-width: 1180px;
-            margin: 0 auto;
-        }
+        .holiday-box { background: rgba(0,0,0,0.5); border: 1px solid #333; padding: 15px; border-radius: 10px; margin-bottom: 12px; display: grid; grid-template-columns: 180px 1fr auto; gap: 10px; align-items: center; }
 
-        .top-bar {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 24px;
-        }
+        .schedule-grid-admin { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .schedule-row { background: rgba(0,0,0,0.6); border: 1px solid #444; padding: 15px; border-radius: 10px; margin-bottom: 15px; }
+        .schedule-row h4 { color: #fff; margin-bottom: 10px; font-size: 1.1rem; border-bottom: 1px solid #333; padding-bottom: 5px; }
 
-        .page-title {
-            font-size: 2.2rem;
-            font-weight: 900;
-            color: #ffffff;
-            text-shadow: 0 0 12px rgba(255, 26, 26, 0.85), 0 0 24px rgba(255, 0, 0, 0.45);
-        }
+        .roster-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .roster-column { background: rgba(0,0,0,0.5); border: 1px solid #333; padding: 15px; border-radius: 10px; }
+        .roster-list { max-height: 380px; overflow-y: auto; margin-top: 10px; border: 1px solid #333; border-radius: 6px; padding: 8px; background: #050505; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+        .roster-list.drag-over-list { border-color: #ff1a1a; box-shadow: inset 0 0 12px rgba(255, 26, 26, 0.35); }
+        .roster-item { display: flex; align-items: center; justify-content: space-between; background: #151515; padding: 6px 10px; margin-bottom: 6px; border-radius: 6px; border: 1px solid #2a2a2a; cursor: grab; user-select: none; }
+        .roster-item:active { cursor: grabbing; }
+        .roster-item.dragging { opacity: 0.4; border-style: dashed; }
+        .roster-item.drag-over-top { border-top: 3px solid #ff1a1a; }
+        .roster-item span { font-size: 0.88rem; flex: 1; margin-right: 6px; word-break: break-word; }
 
-        .nav-link {
-            color: #ffffff;
-            text-decoration: none;
-            background: #14080a;
-            border: 1.5px solid #ff2424;
-            padding: 10px 16px;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 0.92rem;
-            box-shadow: 0 0 12px rgba(255, 26, 26, 0.35);
-        }
+        .btn { background: #b80d19; color: #fff; border: none; padding: 14px 24px; font-size: 1.1rem; font-weight: 700; border-radius: 10px; cursor: pointer; width: 100%; box-shadow: 0 4px 18px rgba(184,13,25,0.7); transition: background 0.2s; }
+        .btn:hover { background: #d91422; }
+        .btn-secondary { background: #333; padding: 6px 10px; font-size: 0.8rem; border-radius: 6px; cursor: pointer; color: #fff; border: 1px solid #555; }
+        .btn-secondary:hover { background: #444; }
+        .btn-danger { background: #8b0000; border: none; color: #fff; }
+        .btn-danger:hover { background: #a80000; }
 
-        .nav-link:hover {
-            background: #240c10;
-            box-shadow: 0 0 18px rgba(255, 26, 26, 0.6);
-        }
-
-        .panel {
-            background: #0a0a0d;
-            border: 1.5px solid rgba(255, 255, 255, 0.22);
-            border-radius: 18px;
-            padding: 22px;
-            margin-bottom: 22px;
-            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.85);
-        }
-
-        .panel-title {
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: #ff2626;
-            text-shadow: 0 0 10px rgba(255, 38, 38, 0.45);
-            margin-bottom: 16px;
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px;
-        }
-
-        .grid-4 {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px;
-        }
-
-        label {
-            display: block;
-            font-size: 0.86rem;
-            color: #d4d4d8;
-            margin-bottom: 6px;
-            font-weight: 500;
-        }
-
-        input[type="text"],
-        input[type="password"],
-        input[type="date"],
-        select {
-            width: 100%;
-            background: #121216;
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            border-radius: 8px;
-            padding: 10px 12px;
-            font-family: 'Roboto', sans-serif;
-            font-size: 0.95rem;
-        }
-
-        input:focus,
-        select:focus {
-            outline: none;
-            border-color: #ff2626;
-            box-shadow: 0 0 10px rgba(255, 38, 38, 0.45);
-        }
-
-        button {
-            background: #c8101e;
-            color: #ffffff;
-            border: 1px solid rgba(255, 70, 70, 0.45);
-            border-radius: 8px;
-            padding: 10px 16px;
-            font-family: 'Roboto', sans-serif;
-            font-weight: 700;
-            font-size: 0.9rem;
-            cursor: pointer;
-            box-shadow: 0 0 12px rgba(200, 16, 30, 0.35);
-            transition: background 0.15s ease, box-shadow 0.15s ease;
-        }
-
-        button:hover:not(:disabled) {
-            background: #e31424;
-            box-shadow: 0 0 16px rgba(255, 38, 38, 0.6);
-        }
-
-        button:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
-        }
-
-        button.secondary {
-            background: #1b1b22;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: none;
-        }
-
-        button.secondary:hover:not(:disabled) {
-            background: #272732;
-        }
-
-        button.danger {
-            background: #8f101a;
-            border: 1px solid rgba(255, 80, 80, 0.4);
-            box-shadow: none;
-        }
-
-        button.danger:hover:not(:disabled) {
-            background: #b51421;
-        }
-
-        .btn-sm {
-            padding: 6px 10px;
-            font-size: 0.82rem;
-            border-radius: 6px;
-        }
-
-        .row-gap {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .auth-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr auto auto;
-            gap: 12px;
-            align-items: end;
-        }
-
-        /* Announcements */
-        .announcement-card {
-            background: #111116;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 10px;
-            padding: 13px 16px;
-            margin-top: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .announcement-meta {
-            font-size: 0.82rem;
-            color: #a1a1aa;
-            margin-top: 5px;
-            font-family: 'Roboto Mono', monospace;
-        }
-
-        /* Schedule Cards */
-        .period-box {
-            background: #111116;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 12px;
-            padding: 15px;
-        }
-
-        .period-box h4 {
-            margin-bottom: 10px;
-            color: #ff3b3b;
-            font-size: 1.05rem;
-        }
-
-        .field-group {
-            margin-bottom: 11px;
-        }
-
-        /* Student Rosters */
-        .roster-box {
-            background: #0d0d11;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 14px;
-            padding: 16px;
-        }
-
-        .roster-box h4 {
-            margin-bottom: 12px;
-            font-size: 1.08rem;
-            color: #ffffff;
-        }
-
-        .add-student-row {
-            display: grid;
-            grid-template-columns: 1fr 120px;
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-
-        .roster-list {
-            max-height: 410px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            padding: 6px;
-            border-radius: 10px;
-            background: #08080b;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-        }
-
-        .roster-list.drag-over-list {
-            border-color: #ff2626;
-            box-shadow: inset 0 0 14px rgba(255, 38, 38, 0.35);
-        }
-
-        .roster-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            background: #14141a;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 8px;
-            padding: 9px 12px;
-            cursor: grab;
-            user-select: none;
-        }
-
-        .roster-item:hover {
-            border-color: rgba(255, 38, 38, 0.55);
-        }
-
-        .roster-item:active {
-            cursor: grabbing;
-        }
-
-        .roster-item.dragging {
-            opacity: 0.4;
-        }
-
-        .roster-item.drag-over-top {
-            border-top: 3px solid #ff2626;
-        }
-
-        .student-label {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.95rem;
-            min-width: 0;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .drag-handle {
-            color: #9ca3af;
-            font-size: 0.9rem;
-            flex-shrink: 0;
-        }
-
-        .student-actions {
-            display: flex;
-            gap: 5px;
-            flex-shrink: 0;
-        }
-
-        /* Holidays */
-        .holiday-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            background: #111116;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 8px;
-            padding: 10px 14px;
-            margin-top: 10px;
-        }
-
-        /* Save Bar */
-        .save-bar {
-            position: sticky;
-            bottom: 14px;
-            background: #0d0d12;
-            border: 1.5px solid #ff2626;
-            border-radius: 14px;
-            padding: 14px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            box-shadow: 0 0 20px rgba(255, 38, 38, 0.3);
-            z-index: 20;
-        }
-
-        #statusMessage {
-            font-size: 0.92rem;
-            color: #e4e4e7;
-        }
-
-        @media (max-width: 900px) {
-            .auth-row,
-            .grid-2,
-            .grid-4 {
-                grid-template-columns: 1fr;
-            }
-        }
+        .announcement-box { background: rgba(0,0,0,0.5); border: 1px solid #333; padding: 15px; border-radius: 10px; margin-bottom: 15px; }
+        .ann-actions { display: flex; gap: 8px; margin-top: 12px; }
+        #status { text-align: center; font-weight: bold; margin-top: 15px; font-size: 1.1rem; }
+        @media(max-width: 850px) { .roster-grid, .schedule-grid-admin, .holiday-box { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="top-bar">
-            <h1 class="page-title">SMCS 2029 Admin Dashboard</h1>
-            <a href="index.html" class="nav-link">View Live Schedule</a>
+
+    <h1>Mayukh's Admin Dashboard</h1>
+
+    <div class="card">
+        <h3>GitHub Authentication</h3>
+        <label>Required Access Token:</label>
+        <input type="password" id="patToken" placeholder="Paste your GitHub token here...">
+    </div>
+
+    <div class="card">
+        <h3>No School / Holiday Management</h3>
+        <div class="toggle-group">
+            <input type="checkbox" id="forceNoSchoolToggle">
+            <label for="forceNoSchoolToggle">Force "No School Today" (Emergency / Manual Override for Today)</label>
         </div>
 
-        <!-- GitHub Repository Connection -->
-        <section class="panel">
-            <h2 class="panel-title">GitHub Repository Connection</h2>
-            <div class="auth-row">
-                <div>
-                    <label for="repoInput">Repository (owner/repo)</label>
-                    <input type="text" id="repoInput" value="mayukhdantuluri/10th-grade-smcs-schedule">
+        <label style="margin-top: 20px;">Scheduled No-School Dates (Holidays, Breaks, etc.):</label>
+        <div id="holidaysContainer" style="margin-top: 10px;">Loading dates...</div>
+        <button class="btn btn-secondary" type="button" style="margin-top: 10px; padding: 8px 16px;" onclick="addHoliday()">+ Add No-School Date</button>
+    </div>
+
+    <div class="card">
+        <h3>Announcement Banner Messages & Order</h3>
+        <div id="announcementsContainer">Loading announcements...</div>
+        <button class="btn btn-secondary" type="button" style="width:100%; margin-top:10px; padding:10px;" onclick="addAnnouncement()">+ Add New Announcement</button>
+    </div>
+
+    <div class="card">
+        <h3>Block Schedule (Periods 1-4)</h3>
+        <div id="scheduleContainer" class="schedule-grid-admin">Loading schedule...</div>
+    </div>
+
+    <div class="card">
+        <h3>Student Rosters (Reorder, Delete, or Move Blocks)</h3>
+        <div class="roster-grid">
+            <div class="roster-column">
+                <label>Block X Members:</label>
+                <div style="display:flex; gap:6px; margin-top:8px;">
+                    <input type="text" id="newBlockX" placeholder="Add student name...">
+                    <button class="btn btn-secondary" type="button" onclick="addMember('X')">Add</button>
                 </div>
-                <div>
-                    <label for="tokenInput">GitHub Personal Access Token</label>
-                    <input type="password" id="tokenInput" placeholder="ghp_...">
-                </div>
-                <button type="button" id="saveTokenBtn">Save Token</button>
-                <button type="button" id="reloadDataBtn" class="secondary">Reload data.json</button>
+                <div id="rosterXList" class="roster-list" data-block="X"></div>
             </div>
-        </section>
-
-        <!-- Announcements -->
-        <section class="panel">
-            <h2 class="panel-title">Announcements</h2>
-            <div class="grid-2">
-                <div class="field-group">
-                    <label for="annTitle">Title</label>
-                    <input type="text" id="annTitle" placeholder="Announcement title">
+            <div class="roster-column">
+                <label>Block Y Members:</label>
+                <div style="display:flex; gap:6px; margin-top:8px;">
+                    <input type="text" id="newBlockY" placeholder="Add student name...">
+                    <button class="btn btn-secondary" type="button" onclick="addMember('Y')">Add</button>
                 </div>
-                <div class="field-group">
-                    <label for="annDetail">Detail</label>
-                    <input type="text" id="annDetail" placeholder="Announcement details">
-                </div>
-                <div class="field-group">
-                    <label for="annCategory">Category</label>
-                    <select id="annCategory">
-                        <option value="General">General</option>
-                        <option value="Schedule">Schedule</option>
-                        <option value="Events">Events</option>
-                        <option value="Urgent">Urgent</option>
-                    </select>
-                </div>
-                <div class="field-group">
-                    <label for="annExpires">Expires At (yyyy-mm-dd hh:mm:ss, optional)</label>
-                    <input type="text" id="annExpires" placeholder="2026-12-31 23:59:59">
-                </div>
+                <div id="rosterYList" class="roster-list" data-block="Y"></div>
             </div>
-            <button type="button" id="addAnnouncementBtn">Add Announcement</button>
-            <div id="announcementsList"></div>
-        </section>
-
-        <!-- 4-Period Block Schedule -->
-        <section class="panel">
-            <h2 class="panel-title">4-Period Block Schedule</h2>
-            <div id="scheduleEditor" class="grid-4"></div>
-        </section>
-
-        <!-- Student Rosters -->
-        <section class="panel">
-            <h2 class="panel-title">Student Rosters (Reorder, Delete, or Move Blocks)</h2>
-            <div class="grid-2">
-                <div class="roster-box">
-                    <h4>Block X Members:</h4>
-                    <div class="add-student-row">
-                        <input type="text" id="newBlockXInput" placeholder="Add student name...">
-                        <button type="button" id="addBlockXBtn">Add</button>
-                    </div>
-                    <div id="blockXList" class="roster-list" data-block="X"></div>
-                </div>
-
-                <div class="roster-box">
-                    <h4>Block Y Members:</h4>
-                    <div class="add-student-row">
-                        <input type="text" id="newBlockYInput" placeholder="Add student name...">
-                        <button type="button" id="addBlockYBtn">Add</button>
-                    </div>
-                    <div id="blockYList" class="roster-list" data-block="Y"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Holidays & No School -->
-        <section class="panel">
-            <h2 class="panel-title">Holidays &amp; No School Overrides</h2>
-            <div class="row-gap" style="margin-bottom: 14px;">
-                <label class="row-gap" style="margin: 0; cursor: pointer;">
-                    <input type="checkbox" id="forceNoSchoolCheckbox">
-                    <span>Force No School Today (Manual Override)</span>
-                </label>
-            </div>
-            <div class="grid-2">
-                <div>
-                    <label for="holidayDateInput">Holiday Date</label>
-                    <input type="date" id="holidayDateInput">
-                </div>
-                <div>
-                    <label for="holidayReasonInput">Reason</label>
-                    <input type="text" id="holidayReasonInput" placeholder="e.g., Winter Break / Teacher Workday">
-                </div>
-            </div>
-            <button type="button" id="addHolidayBtn" style="margin-top: 12px;">Add Holiday Date</button>
-            <div id="holidaysList"></div>
-        </section>
-
-        <!-- Save Bar -->
-        <div class="save-bar">
-            <span id="statusMessage">Ready.</span>
-            <button type="button" id="commitBtn">Commit Changes to data.json</button>
         </div>
     </div>
 
-    <script>
-        const TOKEN_STORAGE_KEY = 'smcs_admin_github_token';
-        const REPO_STORAGE_KEY = 'smcs_admin_github_repo';
+    <button class="btn" type="button" onclick="saveChanges()">Save All Changes to GitHub</button>
+    <div id="status"></div>
 
-        let SITE_DATA = {
-            announcements: [],
-            blockXMembers: [],
-            blockYMembers: [],
-            schedule: [],
-            forceNoSchool: false,
-            noSchoolDates: []
-        };
+<script>
+    const REPO = "mayukhdantuluri/10th-grade-smcs-schedule";
+    const FILE_PATH = "data.json";
 
-        let draggedStudent = null; // { block: 'X' | 'Y', index: number }
+    let siteData = { forceNoSchool: false, noSchoolDates: [], announcements: [], schedule: [], blockXMembers: [], blockYMembers: [] };
+    let draggedMember = null; // { block: 'X' | 'Y', index: number }
 
-        function setStatus(msg, isError = false) {
-            const el = document.getElementById('statusMessage');
-            el.textContent = msg;
-            el.style.color = isError ? '#ff6b6b' : '#e4e4e7';
-        }
+    const tokenInput = document.getElementById("patToken");
+    if(localStorage.getItem("gh_token")) {
+        tokenInput.value = localStorage.getItem("gh_token");
+        loadData();
+    }
 
-        function normalizeData(raw) {
-            return {
-                announcements: Array.isArray(raw.announcements) ? raw.announcements : [],
-                blockXMembers: Array.isArray(raw.blockXMembers) ? [...raw.blockXMembers] : [],
-                blockYMembers: Array.isArray(raw.blockYMembers) ? [...raw.blockYMembers] : [],
-                schedule: Array.isArray(raw.schedule) && raw.schedule.length
-                    ? raw.schedule.map((item, idx) => ({
-                        period: item.period ?? idx + 1,
-                        blockXTitle: item.blockXTitle ?? '',
-                        blockXRoom: item.blockXRoom ?? '',
-                        blockYTitle: item.blockYTitle ?? '',
-                        blockYRoom: item.blockYRoom ?? ''
-                    }))
-                    : [1, 2, 3, 4].map((p) => ({
-                        period: p,
-                        blockXTitle: '',
-                        blockXRoom: '',
-                        blockYTitle: '',
-                        blockYRoom: ''
-                    })),
-                forceNoSchool: Boolean(raw.forceNoSchool),
-                noSchoolDates: Array.isArray(raw.noSchoolDates) ? [...raw.noSchoolDates] : []
-            };
-        }
+    tokenInput.addEventListener("input", () => {
+        localStorage.setItem("gh_token", tokenInput.value.trim());
+        if(tokenInput.value.trim().length > 10) loadData();
+    });
 
-        async function loadDataJson() {
-            try {
-                const res = await fetch('data.json?v=' + Date.now());
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                const json = await res.json();
-                SITE_DATA = normalizeData(json);
-                renderAll();
-                setStatus('Loaded latest data.json.');
-            } catch (err) {
-                console.error(err);
-                renderAll();
-                setStatus('Could not fetch data.json (' + err.message + ').', true);
-            }
-        }
-
-        function renderAll() {
-            renderAnnouncements();
-            renderSchedule();
-            renderRosters();
-            renderHolidays();
-            document.getElementById('forceNoSchoolCheckbox').checked = Boolean(SITE_DATA.forceNoSchool);
-        }
-
-        // ---------------- Announcements ----------------
-        function renderAnnouncements() {
-            const container = document.getElementById('announcementsList');
-            container.innerHTML = '';
-
-            SITE_DATA.announcements.forEach((ann, idx) => {
-                const card = document.createElement('div');
-                card.className = 'announcement-card';
-
-                const info = document.createElement('div');
-                info.innerHTML = `
-                    <div><strong>${escapeHtml(ann.title || '')}</strong> — ${escapeHtml(ann.detail || '')}</div>
-                    <div class="announcement-meta">Category: ${escapeHtml(ann.category || 'General')}${ann.expiresAt ? ' | Expires: ' + escapeHtml(ann.expiresAt) : ''}</div>
-                `;
-
-                const actions = document.createElement('div');
-                actions.className = 'row-gap';
-
-                const upBtn = document.createElement('button');
-                upBtn.type = 'button';
-                upBtn.className = 'secondary btn-sm';
-                upBtn.textContent = '▲';
-                upBtn.disabled = idx === 0;
-                upBtn.onclick = () => {
-                    if (idx > 0) {
-                        [SITE_DATA.announcements[idx - 1], SITE_DATA.announcements[idx]] =
-                            [SITE_DATA.announcements[idx], SITE_DATA.announcements[idx - 1]];
-                        renderAnnouncements();
-                        setStatus('Updated announcement order (uncommitted).');
-                    }
-                };
-
-                const downBtn = document.createElement('button');
-                downBtn.type = 'button';
-                downBtn.className = 'secondary btn-sm';
-                downBtn.textContent = '▼';
-                downBtn.disabled = idx === SITE_DATA.announcements.length - 1;
-                downBtn.onclick = () => {
-                    if (idx < SITE_DATA.announcements.length - 1) {
-                        [SITE_DATA.announcements[idx + 1], SITE_DATA.announcements[idx]] =
-                            [SITE_DATA.announcements[idx], SITE_DATA.announcements[idx + 1]];
-                        renderAnnouncements();
-                        setStatus('Updated announcement order (uncommitted).');
-                    }
-                };
-
-                const delBtn = document.createElement('button');
-                delBtn.type = 'button';
-                delBtn.className = 'danger btn-sm';
-                delBtn.textContent = '✕';
-                delBtn.onclick = () => {
-                    SITE_DATA.announcements.splice(idx, 1);
-                    renderAnnouncements();
-                    setStatus('Removed announcement (uncommitted).');
-                };
-
-                actions.append(upBtn, downBtn, delBtn);
-                card.append(info, actions);
-                container.appendChild(card);
+    async function loadData() {
+        let token = tokenInput.value.trim();
+        if(!token) return;
+        try {
+            let res = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE_PATH}`, {
+                headers: { "Authorization": `token ${token}` }
             });
+            if(!res.ok) throw new Error("Failed to load data. Check again to see if your token is valid.");
+            let json = await res.json();
+            siteData = JSON.parse(decodeURIComponent(escape(atob(json.content))));
+            renderUI();
+        } catch (e) {
+            document.getElementById("status").style.color = "#ff3333";
+            document.getElementById("status").textContent = "Error loading data: " + e.message;
         }
+    }
 
-        document.getElementById('addAnnouncementBtn').onclick = () => {
-            const title = document.getElementById('annTitle').value.trim();
-            const detail = document.getElementById('annDetail').value.trim();
-            const category = document.getElementById('annCategory').value;
-            const expiresAt = document.getElementById('annExpires').value.trim();
+    function renderUI() {
+        // 0. Render Force No School Toggle
+        document.getElementById("forceNoSchoolToggle").checked = !!siteData.forceNoSchool;
 
-            if (!title || !detail) {
-                setStatus('Enter both an announcement title and detail.', true);
-                return;
-            }
-
-            const entry = { title, detail, category };
-            if (expiresAt) entry.expiresAt = expiresAt;
-
-            SITE_DATA.announcements.push(entry);
-            document.getElementById('annTitle').value = '';
-            document.getElementById('annDetail').value = '';
-            document.getElementById('annExpires').value = '';
-            renderAnnouncements();
-            setStatus('Added announcement (uncommitted).');
-        };
-
-        // ---------------- 4-Period Schedule ----------------
-        function renderSchedule() {
-            const container = document.getElementById('scheduleEditor');
-            container.innerHTML = '';
-
-            SITE_DATA.schedule.forEach((slot, idx) => {
-                const box = document.createElement('div');
-                box.className = 'period-box';
-                box.innerHTML = `
-                    <h4>Period ${escapeHtml(String(slot.period ?? idx + 1))}</h4>
-                    <div class="field-group">
-                        <label>Block X Class</label>
-                        <input type="text" data-idx="${idx}" data-field="blockXTitle" value="${escapeAttr(slot.blockXTitle)}">
+        // 0b. Render Holiday Dates
+        let holidayHTML = "";
+        (siteData.noSchoolDates || []).forEach((h, i) => {
+            holidayHTML += `
+                <div class="holiday-row holiday-box" data-index="${i}">
+                    <div>
+                        <label style="margin-top:0;">Date (YYYY-MM-DD):</label>
+                        <input type="text" class="hol-date" value="${h.date || ""}" placeholder="2026-12-25">
                     </div>
-                    <div class="field-group">
-                        <label>Block X Room</label>
-                        <input type="text" data-idx="${idx}" data-field="blockXRoom" value="${escapeAttr(slot.blockXRoom)}">
+                    <div>
+                        <label style="margin-top:0;">Reason Banner Text:</label>
+                        <input type="text" class="hol-reason" value="${h.reason || ""}" placeholder="Christmas Day - No School!">
                     </div>
-                    <div class="field-group">
-                        <label>Block Y Class</label>
-                        <input type="text" data-idx="${idx}" data-field="blockYTitle" value="${escapeAttr(slot.blockYTitle)}">
+                    <div style="padding-top:18px;">
+                        <button class="btn-secondary btn-danger" type="button" onclick="removeHoliday(${i})">Delete</button>
                     </div>
-                    <div class="field-group" style="margin-bottom: 0;">
-                        <label>Block Y Room</label>
-                        <input type="text" data-idx="${idx}" data-field="blockYRoom" value="${escapeAttr(slot.blockYRoom)}">
+                </div>
+            `;
+        });
+        document.getElementById("holidaysContainer").innerHTML = holidayHTML || "<p style='color:#777; font-size:0.9rem;'>No custom no-school dates added.</p>";
+
+        // 1. Render Announcements
+        let annHTML = "";
+        (siteData.announcements || []).forEach((ann, i) => {
+            let t = ann.title || "SMCS 2029 News";
+            annHTML += `
+                <div class="announcement-box" data-index="${i}">
+                    <label>Announcement Category / Class:</label>
+                    <select class="ann-title">
+                        <option value="General SMCS 2029 News" ${t === "General SMCS 2029 News" ? "selected" : ""}>General SMCS 2029 News</option>
+                        <option value="SMCS 2029 News" ${t === "SMCS 2029 News" ? "selected" : ""}>SMCS 2029 News</option>
+                        <option value="Adv. Science 4: Biology" ${t === "Adv. Science 4: Biology" ? "selected" : ""}>Adv. Science 4: Biology</option>
+                        <option value="Adv. Science 3: ESS" ${t === "Adv. Science 3: ESS" ? "selected" : ""}>Adv. Science 3: ESS</option>
+                        <option value="Algorithms & Data Structures" ${t === "Algorithms & Data Structures" ? "selected" : ""}>Algorithms & Data Structures</option>
+                        <option value="Foundations of Technology" ${t === "Foundations of Technology" ? "selected" : ""}>Foundations of Technology</option>
+                    </select>
+
+                    <label>Detail Message:</label>
+                    <textarea class="ann-detail">${ann.detail || ""}</textarea>
+
+                    <label>Stop Showing After (yyyy-mm-dd hh:mm:ss):</label>
+                    <input type="text" class="ann-expires" value="${ann.expiresAt || "2026-12-31 23:59:59"}">
+
+                    <div class="ann-actions">
+                        <button class="btn-secondary" type="button" onclick="moveAnnouncement(${i}, -1)" ${i === 0 ? 'disabled style="opacity:0.4"' : ''}>▲ Move Up</button>
+                        <button class="btn-secondary" type="button" onclick="moveAnnouncement(${i}, 1)" ${i === (siteData.announcements.length - 1) ? 'disabled style="opacity:0.4"' : ''}>▼ Move Down</button>
+                        <button class="btn-secondary btn-danger" type="button" onclick="removeAnnouncement(${i})">Delete</button>
                     </div>
-                `;
-                container.appendChild(box);
-            });
+                </div>
+            `;
+        });
+        document.getElementById("announcementsContainer").innerHTML = annHTML || "<p>No announcements yet.</p>";
 
-            container.querySelectorAll('input').forEach((input) => {
-                input.addEventListener('input', (e) => {
-                    const i = Number(e.target.dataset.idx);
-                    const field = e.target.dataset.field;
-                    SITE_DATA.schedule[i][field] = e.target.value;
-                    setStatus('Schedule modified (uncommitted).');
-                });
-            });
+        // 2. Render Schedule
+        let schedHTML = "";
+        (siteData.schedule || []).forEach((s, i) => {
+            schedHTML += `
+                <div class="schedule-row">
+                    <h4>Period ${s.period}</h4>
+                    <label>Block X Title:</label>
+                    <input type="text" class="sch-x-title" data-index="${i}" value="${s.blockXTitle || ""}">
+                    <label>Block X Room:</label>
+                    <input type="text" class="sch-x-room" data-index="${i}" value="${s.blockXRoom || ""}">
+                    
+                    <label style="margin-top:12px;">Block Y Title:</label>
+                    <input type="text" class="sch-y-title" data-index="${i}" value="${s.blockYTitle || ""}">
+                    <label>Block Y Room:</label>
+                    <input type="text" class="sch-y-room" data-index="${i}" value="${s.blockYRoom || ""}">
+                </div>
+            `;
+        });
+        document.getElementById("scheduleContainer").innerHTML = schedHTML;
+
+        // 3. Render Roster Lists
+        renderRosterList('X');
+        renderRosterList('Y');
+    }
+
+    function addHoliday() {
+        gatherDOMData();
+        if(!siteData.noSchoolDates) siteData.noSchoolDates = [];
+        siteData.noSchoolDates.push({ date: "2026-10-16", reason: "Holiday - No School Today!" });
+        renderUI();
+    }
+
+    function removeHoliday(index) {
+        gatherDOMData();
+        siteData.noSchoolDates.splice(index, 1);
+        renderUI();
+    }
+
+    function clearDragHighlights() {
+        document.querySelectorAll(".roster-item.drag-over-top").forEach(el => el.classList.remove("drag-over-top"));
+        document.querySelectorAll(".roster-list.drag-over-list").forEach(el => el.classList.remove("drag-over-list"));
+    }
+
+    function moveMemberToPosition(fromBlock, fromIndex, toBlock, rawInsertIndex) {
+        gatherDOMData();
+        if (!siteData.blockXMembers) siteData.blockXMembers = [];
+        if (!siteData.blockYMembers) siteData.blockYMembers = [];
+
+        let sourceArr = fromBlock === 'X' ? siteData.blockXMembers : siteData.blockYMembers;
+        let targetArr = toBlock === 'X' ? siteData.blockXMembers : siteData.blockYMembers;
+        if (fromIndex < 0 || fromIndex >= sourceArr.length) return;
+
+        let [studentName] = sourceArr.splice(fromIndex, 1);
+        if (!studentName) return;
+
+        let insertAt = typeof rawInsertIndex === "number" ? rawInsertIndex : targetArr.length;
+        if (fromBlock === toBlock && fromIndex < insertAt) {
+            insertAt -= 1;
+        }
+        insertAt = Math.max(0, Math.min(insertAt, targetArr.length));
+
+        targetArr.splice(insertAt, 0, studentName);
+        renderUI();
+    }
+
+    function renderRosterList(block) {
+        let listId = block === 'X' ? 'rosterXList' : 'rosterYList';
+        let listEl = document.getElementById(listId);
+        let members = (block === 'X' ? siteData.blockXMembers : siteData.blockYMembers) || [];
+
+        if (!members.length) {
+            listEl.innerHTML = "<p style='color:#777; font-size:0.85rem; padding:8px;'>No members added.</p>";
+            return;
         }
 
-        // ---------------- Student Rosters + Drag & Drop ----------------
-        function getBlockArray(blockKey) {
-            return blockKey === 'X' ? SITE_DATA.blockXMembers : SITE_DATA.blockYMembers;
-        }
+        listEl.innerHTML = "";
+        members.forEach((name, i) => {
+            let transferBtn = block === 'X'
+                ? `<button class="btn-secondary" type="button" title="Move to Block Y" onclick="transferMember('X', ${i})">➡️ Y</button>`
+                : `<button class="btn-secondary" type="button" title="Move to Block X" onclick="transferMember('Y', ${i})">⬅️ X</button>`;
 
-        function moveStudent(fromBlock, fromIndex, toBlock, toIndex) {
-            const sourceArr = getBlockArray(fromBlock);
-            const targetArr = getBlockArray(toBlock);
-            if (!sourceArr || !targetArr || fromIndex < 0 || fromIndex >= sourceArr.length) return;
+            let item = document.createElement("div");
+            item.className = "roster-item";
+            item.draggable = true;
+            item.dataset.block = block;
+            item.dataset.index = String(i);
 
-            const [student] = sourceArr.splice(fromIndex, 1);
+            item.innerHTML = `
+                <span>${i+1}. ${name}</span>
+                <div style="display:flex; gap:3px;">
+                    ${transferBtn}
+                    <button class="btn-secondary" type="button" onclick="moveMember('${block}', ${i}, -1)" ${i === 0 ? 'disabled style="opacity:0.3"' : ''}>▲</button>
+                    <button class="btn-secondary" type="button" onclick="moveMember('${block}', ${i}, 1)" ${i === members.length - 1 ? 'disabled style="opacity:0.3"' : ''}>▼</button>
+                    <button class="btn-secondary btn-danger" type="button" onclick="removeMember('${block}', ${i})">✕</button>
+                </div>
+            `;
 
-            let insertIndex = typeof toIndex === 'number' ? toIndex : targetArr.length;
-            if (fromBlock === toBlock && fromIndex < insertIndex) {
-                insertIndex -= 1;
-            }
-            insertIndex = Math.max(0, Math.min(insertIndex, targetArr.length));
-
-            targetArr.splice(insertIndex, 0, student);
-            renderRosters();
-            setStatus(`Moved "${student}" to Block ${toBlock} (uncommitted).`);
-        }
-
-        function clearDropHighlights() {
-            document.querySelectorAll('.roster-item.drag-over-top').forEach((el) => {
-                el.classList.remove('drag-over-top');
+            item.addEventListener("dragstart", (e) => {
+                draggedMember = { block, index: i };
+                item.classList.add("dragging");
+                e.dataTransfer.effectAllowed = "move";
+                e.dataTransfer.setData("text/plain", name);
             });
-            document.querySelectorAll('.roster-list.drag-over-list').forEach((el) => {
-                el.classList.remove('drag-over-list');
-            });
-        }
 
-        function setupListDropZone(listEl, blockKey) {
-            listEl.addEventListener('dragover', (e) => {
+            item.addEventListener("dragend", () => {
+                item.classList.remove("dragging");
+                draggedMember = null;
+                clearDragHighlights();
+            });
+
+            listEl.appendChild(item);
+        });
+    }
+
+    function initRosterDragAndDrop() {
+        ["rosterXList", "rosterYList"].forEach(listId => {
+            let listEl = document.getElementById(listId);
+            let targetBlock = listEl.dataset.block;
+
+            listEl.addEventListener("dragover", (e) => {
                 e.preventDefault();
-                listEl.classList.add('drag-over-list');
-
-                const row = e.target.closest('.roster-item');
-                document.querySelectorAll('.roster-item.drag-over-top').forEach((el) => {
-                    if (el !== row) el.classList.remove('drag-over-top');
+                listEl.classList.add("drag-over-list");
+                let row = e.target.closest(".roster-item");
+                listEl.querySelectorAll(".roster-item.drag-over-top").forEach(el => {
+                    if (el !== row) el.classList.remove("drag-over-top");
                 });
-                if (row) {
-                    row.classList.add('drag-over-top');
-                }
+                if (row) row.classList.add("drag-over-top");
             });
 
-            listEl.addEventListener('dragleave', (e) => {
+            listEl.addEventListener("dragleave", (e) => {
                 if (!listEl.contains(e.relatedTarget)) {
-                    listEl.classList.remove('drag-over-list');
-                    listEl.querySelectorAll('.roster-item.drag-over-top').forEach((el) => {
-                        el.classList.remove('drag-over-top');
-                    });
+                    listEl.classList.remove("drag-over-list");
+                    listEl.querySelectorAll(".roster-item.drag-over-top").forEach(el => el.classList.remove("drag-over-top"));
                 }
             });
 
-            listEl.addEventListener('drop', (e) => {
+            listEl.addEventListener("drop", (e) => {
                 e.preventDefault();
-                const targetRow = e.target.closest('.roster-item');
-                const targetIndex = targetRow
-                    ? Number(targetRow.dataset.index)
-                    : getBlockArray(blockKey).length;
+                let row = e.target.closest(".roster-item");
+                let arr = targetBlock === 'X' ? (siteData.blockXMembers || []) : (siteData.blockYMembers || []);
+                let insertIndex = row ? Number(row.dataset.index) : arr.length;
 
-                if (draggedStudent) {
-                    moveStudent(draggedStudent.block, draggedStudent.index, blockKey, targetIndex);
+                if (draggedMember) {
+                    moveMemberToPosition(draggedMember.block, draggedMember.index, targetBlock, insertIndex);
                 }
-                draggedStudent = null;
-                clearDropHighlights();
+                draggedMember = null;
+                clearDragHighlights();
             });
-        }
-
-        function buildRosterList(listEl, blockKey) {
-            listEl.innerHTML = '';
-            const members = getBlockArray(blockKey);
-            const otherBlock = blockKey === 'X' ? 'Y' : 'X';
-
-            members.forEach((name, idx) => {
-                const row = document.createElement('div');
-                row.className = 'roster-item';
-                row.draggable = true;
-                row.dataset.block = blockKey;
-                row.dataset.index = String(idx);
-
-                row.addEventListener('dragstart', (e) => {
-                    draggedStudent = { block: blockKey, index: idx };
-                    row.classList.add('dragging');
-                    e.dataTransfer.effectAllowed = 'move';
-                    e.dataTransfer.setData('text/plain', name);
-                });
-
-                row.addEventListener('dragend', () => {
-                    row.classList.remove('dragging');
-                    draggedStudent = null;
-                    clearDropHighlights();
-                });
-
-                const label = document.createElement('div');
-                label.className = 'student-label';
-                label.innerHTML = `<span class="drag-handle" title="Drag to reorder or move blocks">⋮⋮</span><span>${idx + 1}. ${escapeHtml(name)}</span>`;
-
-                const actions = document.createElement('div');
-                actions.className = 'student-actions';
-
-                const transferBtn = document.createElement('button');
-                transferBtn.type = 'button';
-                transferBtn.className = 'secondary btn-sm';
-                transferBtn.textContent = blockKey === 'X' ? '➡️ Y' : '⬅️ X';
-                transferBtn.title = `Move to Block ${otherBlock}`;
-                transferBtn.onclick = () => moveStudent(blockKey, idx, otherBlock, getBlockArray(otherBlock).length);
-
-                const upBtn = document.createElement('button');
-                upBtn.type = 'button';
-                upBtn.className = 'secondary btn-sm';
-                upBtn.textContent = '▲';
-                upBtn.disabled = idx === 0;
-                upBtn.onclick = () => moveStudent(blockKey, idx, blockKey, idx - 1);
-
-                const downBtn = document.createElement('button');
-                downBtn.type = 'button';
-                downBtn.className = 'secondary btn-sm';
-                downBtn.textContent = '▼';
-                downBtn.disabled = idx === members.length - 1;
-                downBtn.onclick = () => moveStudent(blockKey, idx, blockKey, idx + 2);
-
-                const delBtn = document.createElement('button');
-                delBtn.type = 'button';
-                delBtn.className = 'danger btn-sm';
-                delBtn.textContent = '✕';
-                delBtn.onclick = () => {
-                    members.splice(idx, 1);
-                    renderRosters();
-                    setStatus(`Removed "${name}" from Block ${blockKey} (uncommitted).`);
-                };
-
-                actions.append(transferBtn, upBtn, downBtn, delBtn);
-                row.append(label, actions);
-                listEl.appendChild(row);
-            });
-        }
-
-        function renderRosters() {
-            buildRosterList(document.getElementById('blockXList'), 'X');
-            buildRosterList(document.getElementById('blockYList'), 'Y');
-        }
-
-        function addStudent(blockKey, inputId) {
-            const input = document.getElementById(inputId);
-            const name = input.value.trim();
-            if (!name) return;
-            getBlockArray(blockKey).push(name);
-            input.value = '';
-            renderRosters();
-            setStatus(`Added "${name}" to Block ${blockKey} (uncommitted).`);
-        }
-
-        document.getElementById('addBlockXBtn').onclick = () => addStudent('X', 'newBlockXInput');
-        document.getElementById('addBlockYBtn').onclick = () => addStudent('Y', 'newBlockYInput');
-        document.getElementById('newBlockXInput').addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') addStudent('X', 'newBlockXInput');
         });
-        document.getElementById('newBlockYInput').addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') addStudent('Y', 'newBlockYInput');
+    }
+
+    initRosterDragAndDrop();
+
+    function transferMember(fromBlock, index) {
+        gatherDOMData();
+        let sourceArr = fromBlock === 'X' ? siteData.blockXMembers : siteData.blockYMembers;
+        let targetArr = fromBlock === 'X' ? siteData.blockYMembers : siteData.blockXMembers;
+
+        let [studentName] = sourceArr.splice(index, 1);
+        if (studentName) {
+            targetArr.push(studentName);
+        }
+        renderUI();
+    }
+
+    function addMember(block) {
+        gatherDOMData();
+        let inputId = block === 'X' ? 'newBlockX' : 'newBlockY';
+        let val = document.getElementById(inputId).value.trim();
+        if(!val) return;
+        if(block === 'X') siteData.blockXMembers.push(val);
+        else siteData.blockYMembers.push(val);
+        document.getElementById(inputId).value = "";
+        renderUI();
+    }
+
+    function removeMember(block, index) {
+        gatherDOMData();
+        if(block === 'X') siteData.blockXMembers.splice(index, 1);
+        else siteData.blockYMembers.splice(index, 1);
+        renderUI();
+    }
+
+    function moveMember(block, index, direction) {
+        gatherDOMData();
+        let arr = block === 'X' ? siteData.blockXMembers : siteData.blockYMembers;
+        let targetIndex = index + direction;
+        if(targetIndex < 0 || targetIndex >= arr.length) return;
+        let temp = arr[index];
+        arr[index] = arr[targetIndex];
+        arr[targetIndex] = temp;
+        renderUI();
+    }
+
+    function addAnnouncement() {
+        gatherDOMData();
+        if(!siteData.announcements) siteData.announcements = [];
+        siteData.announcements.push({
+            title: "General SMCS 2029 News",
+            detail: "Type your message here...",
+            expiresAt: "2026-12-31 23:59:59"
+        });
+        renderUI();
+    }
+
+    function removeAnnouncement(index) {
+        gatherDOMData();
+        siteData.announcements.splice(index, 1);
+        renderUI();
+    }
+
+    function moveAnnouncement(index, direction) {
+        gatherDOMData();
+        let targetIndex = index + direction;
+        if(targetIndex < 0 || targetIndex >= siteData.announcements.length) return;
+        let temp = siteData.announcements[index];
+        siteData.announcements[index] = siteData.announcements[targetIndex];
+        siteData.announcements[targetIndex] = temp;
+        renderUI();
+    }
+
+    function gatherDOMData() {
+        // Force No School Toggle & Holidays
+        siteData.forceNoSchool = document.getElementById("forceNoSchoolToggle").checked;
+
+        let holidayBoxes = document.querySelectorAll(".holiday-row");
+        siteData.noSchoolDates = [];
+        holidayBoxes.forEach(box => {
+            siteData.noSchoolDates.push({
+                date: box.querySelector(".hol-date").value.trim(),
+                reason: box.querySelector(".hol-reason").value.trim()
+            });
         });
 
-        setupListDropZone(document.getElementById('blockXList'), 'X');
-        setupListDropZone(document.getElementById('blockYList'), 'Y');
+        // Announcements
+        let boxes = document.querySelectorAll(".announcement-box");
+        siteData.announcements = [];
+        boxes.forEach(box => {
+            siteData.announcements.push({
+                title: box.querySelector(".ann-title").value,
+                detail: box.querySelector(".ann-detail").value,
+                expiresAt: box.querySelector(".ann-expires").value
+            });
+        });
 
-        // ---------------- Holidays & Force No School ----------------
-        document.getElementById('forceNoSchoolCheckbox').onchange = (e) => {
-            SITE_DATA.forceNoSchool = e.target.checked;
-            setStatus('Updated Force No School toggle (uncommitted).');
-        };
-
-        document.getElementById('addHolidayBtn').onclick = () => {
-            const date = document.getElementById('holidayDateInput').value;
-            const reason = document.getElementById('holidayReasonInput').value.trim() || 'Holiday - No School Today!';
-            if (!date) {
-                setStatus('Select a holiday date first.', true);
-                return;
-            }
-            SITE_DATA.noSchoolDates.push({ date, reason });
-            document.getElementById('holidayDateInput').value = '';
-            document.getElementById('holidayReasonInput').value = '';
-            renderHolidays();
-            setStatus(`Added holiday ${date} (uncommitted).`);
-        };
-
-        function renderHolidays() {
-            const container = document.getElementById('holidaysList');
-            container.innerHTML = '';
-            SITE_DATA.noSchoolDates.forEach((h, idx) => {
-                const row = document.createElement('div');
-                row.className = 'holiday-item';
-                row.innerHTML = `<div><strong>${escapeHtml(h.date)}</strong> — ${escapeHtml(h.reason || '')}</div>`;
-
-                const delBtn = document.createElement('button');
-                delBtn.type = 'button';
-                delBtn.className = 'danger btn-sm';
-                delBtn.textContent = '✕';
-                delBtn.onclick = () => {
-                    SITE_DATA.noSchoolDates.splice(idx, 1);
-                    renderHolidays();
-                    setStatus('Removed holiday date (uncommitted).');
-                };
-
-                row.appendChild(delBtn);
-                container.appendChild(row);
+        // Schedule
+        if(siteData.schedule) {
+            siteData.schedule.forEach((s, i) => {
+                let xt = document.querySelector(`.sch-x-title[data-index="${i}"]`);
+                let xr = document.querySelector(`.sch-x-room[data-index="${i}"]`);
+                let yt = document.querySelector(`.sch-y-title[data-index="${i}"]`);
+                let yr = document.querySelector(`.sch-y-room[data-index="${i}"]`);
+                if(xt) s.blockXTitle = xt.value;
+                if(xr) s.blockXRoom = xr.value;
+                if(yt) s.blockYTitle = yt.value;
+                if(yr) s.blockYRoom = yr.value;
             });
         }
+    }
 
-        // ---------------- GitHub REST API Commit ----------------
-        document.getElementById('saveTokenBtn').onclick = () => {
-            const token = document.getElementById('tokenInput').value.trim();
-            const repo = document.getElementById('repoInput').value.trim();
-            localStorage.setItem(TOKEN_STORAGE_KEY, token);
-            localStorage.setItem(REPO_STORAGE_KEY, repo);
-            setStatus('Saved token and repository settings in browser storage.');
-        };
+    async function saveChanges() {
+        let token = tokenInput.value.trim();
+        let status = document.getElementById("status");
+        if (!token) { alert("ever heard of something called authentication? CLEARLY NOT"); return; }
 
-        document.getElementById('reloadDataBtn').onclick = loadDataJson;
+        gatherDOMData();
 
-        document.getElementById('commitBtn').onclick = async () => {
-            const repo = document.getElementById('repoInput').value.trim();
-            const token = document.getElementById('tokenInput').value.trim();
+        status.style.color = "#ffaa00";
+        status.textContent = "Saving changes to https://mayukhdantuluri.github.io/10th-grade-smcs-schedule/...";
 
-            if (!repo || !token) {
-                setStatus('Repository and GitHub token are required to commit.', true);
-                return;
+        try {
+            let getRes = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE_PATH}`, {
+                headers: { "Authorization": `token ${token}` }
+            });
+            let getJson = await getRes.json();
+            let sha = getJson.sha;
+
+            let encodedContent = btoa(unescape(encodeURIComponent(JSON.stringify(siteData, null, 2))));
+            let putRes = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE_PATH}`, {
+                method: "PUT",
+                headers: {
+                    "Authorization": `token ${token}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message: "Update holidays & schedule via Admin Dashboard",
+                    content: encodedContent,
+                    sha: sha
+                })
+            });
+
+            if(putRes.ok) {
+                status.style.color = "#00ff66";
+                status.textContent = "Changes successfully saved. Wait for around a minute for the main website to update.";
+            } else {
+                let err = await putRes.json();
+                throw new Error(err.message);
             }
-
-            try {
-                setStatus('Committing changes to data.json...');
-                const apiUrl = `https://api.github.com/repos/${repo}/contents/data.json`;
-
-                const getRes = await fetch(apiUrl, {
-                    headers: {
-                        Authorization: `Bearer ${token}`,
-                        Accept: 'application/vnd.github+json'
-                    }
-                });
-                if (!getRes.ok) throw new Error('Failed to fetch current file SHA (' + getRes.status + ')');
-                const fileMeta = await getRes.json();
-
-                const prettyJson = JSON.stringify(SITE_DATA, null, 2) + '\n';
-                const utf8Bytes = new TextEncoder().encode(prettyJson);
-                let binary = '';
-                utf8Bytes.forEach((b) => { binary += String.fromCharCode(b); });
-                const base64Content = btoa(binary);
-
-                const putRes = await fetch(apiUrl, {
-                    method: 'PUT',
-                    headers: {
-                        Authorization: `Bearer ${token}`,
-                        Accept: 'application/vnd.github+json',
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        message: 'Update rosters & schedule via Admin Dashboard',
-                        content: base64Content,
-                        sha: fileMeta.sha
-                    })
-                });
-
-                if (!putRes.ok) {
-                    const errBody = await putRes.text();
-                    throw new Error('Commit failed (' + putRes.status + '): ' + errBody);
-                }
-
-                setStatus('Committed changes to data.json! GitHub Pages will update shortly.');
-            } catch (err) {
-                console.error(err);
-                setStatus(err.message, true);
-            }
-        };
-
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
+        } catch (e) {
+            status.style.color = "#ff3333";
+            status.textContent = "Error: " + e.message;
         }
-
-        function escapeAttr(str) {
-            return escapeHtml(str).replace(/'/g, '&#39;');
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const savedToken = localStorage.getItem(TOKEN_STORAGE_KEY);
-            const savedRepo = localStorage.getItem(REPO_STORAGE_KEY);
-            if (savedToken) document.getElementById('tokenInput').value = savedToken;
-            if (savedRepo) document.getElementById('repoInput').value = savedRepo;
-            loadDataJson();
-        });
-    </script>
+    }
+</script>
 </body>
 </html>
