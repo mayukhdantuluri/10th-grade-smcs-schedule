@@ -16,15 +16,15 @@
         }
 
         body {
-            background-color: #070709;
+            background-color: #000000;
             color: #ffffff;
             font-family: 'Roboto', sans-serif;
             min-height: 100vh;
-            padding: 24px 16px 60px;
+            padding: 28px 20px 70px;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1180px;
             margin: 0 auto;
         }
 
@@ -33,66 +33,68 @@
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
             margin-bottom: 24px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid rgba(255, 42, 42, 0.35);
         }
 
         .page-title {
-            font-size: 2rem;
+            font-size: 2.2rem;
             font-weight: 900;
-            text-shadow: 0 0 12px rgba(255, 26, 26, 0.75);
+            color: #ffffff;
+            text-shadow: 0 0 12px rgba(255, 26, 26, 0.85), 0 0 24px rgba(255, 0, 0, 0.45);
         }
 
         .nav-link {
             color: #ffffff;
             text-decoration: none;
-            background: rgba(255, 26, 26, 0.16);
-            border: 1px solid rgba(255, 42, 42, 0.6);
-            padding: 9px 14px;
+            background: #14080a;
+            border: 1.5px solid #ff2424;
+            padding: 10px 16px;
             border-radius: 10px;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
+            box-shadow: 0 0 12px rgba(255, 26, 26, 0.35);
         }
 
         .nav-link:hover {
-            background: rgba(255, 26, 26, 0.3);
+            background: #240c10;
+            box-shadow: 0 0 18px rgba(255, 26, 26, 0.6);
         }
 
         .panel {
-            background: rgba(15, 15, 20, 0.95);
+            background: #0a0a0d;
             border: 1.5px solid rgba(255, 255, 255, 0.22);
-            border-radius: 16px;
-            padding: 20px;
+            border-radius: 18px;
+            padding: 22px;
             margin-bottom: 22px;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.85);
         }
 
         .panel-title {
             font-size: 1.35rem;
             font-weight: 700;
-            color: #ff3b3b;
-            margin-bottom: 14px;
+            color: #ff2626;
+            text-shadow: 0 0 10px rgba(255, 38, 38, 0.45);
+            margin-bottom: 16px;
         }
 
         .grid-2 {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
+            gap: 18px;
         }
 
         .grid-4 {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
+            gap: 18px;
         }
 
         label {
             display: block;
-            font-size: 0.85rem;
-            color: #cccccc;
-            margin-bottom: 5px;
+            font-size: 0.86rem;
+            color: #d4d4d8;
+            margin-bottom: 6px;
             font-weight: 500;
         }
 
@@ -101,63 +103,70 @@
         input[type="date"],
         select {
             width: 100%;
-            background: #14141b;
+            background: #121216;
             color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.22);
             border-radius: 8px;
-            padding: 9px 11px;
+            padding: 10px 12px;
             font-family: 'Roboto', sans-serif;
-            font-size: 0.92rem;
+            font-size: 0.95rem;
         }
 
         input:focus,
         select:focus {
             outline: none;
-            border-color: #ff2a2a;
-            box-shadow: 0 0 0 2px rgba(255, 42, 42, 0.25);
+            border-color: #ff2626;
+            box-shadow: 0 0 10px rgba(255, 38, 38, 0.45);
         }
 
         button {
-            background: #b80d19;
+            background: #c8101e;
             color: #ffffff;
-            border: none;
+            border: 1px solid rgba(255, 70, 70, 0.45);
             border-radius: 8px;
-            padding: 9px 14px;
+            padding: 10px 16px;
             font-family: 'Roboto', sans-serif;
             font-weight: 700;
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             cursor: pointer;
-            transition: background 0.15s ease, transform 0.1s ease;
+            box-shadow: 0 0 12px rgba(200, 16, 30, 0.35);
+            transition: background 0.15s ease, box-shadow 0.15s ease;
         }
 
-        button:hover {
-            background: #d91422;
+        button:hover:not(:disabled) {
+            background: #e31424;
+            box-shadow: 0 0 16px rgba(255, 38, 38, 0.6);
         }
 
-        button:active {
-            transform: scale(0.98);
+        button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
         }
 
         button.secondary {
-            background: #242430;
-            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: #1b1b22;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: none;
         }
 
-        button.secondary:hover {
-            background: #313142;
+        button.secondary:hover:not(:disabled) {
+            background: #272732;
         }
 
         button.danger {
-            background: #6b0d14;
+            background: #8f101a;
+            border: 1px solid rgba(255, 80, 80, 0.4);
+            box-shadow: none;
         }
 
-        button.danger:hover {
-            background: #8f121c;
+        button.danger:hover:not(:disabled) {
+            background: #b51421;
         }
 
         .btn-sm {
-            padding: 5px 9px;
-            font-size: 0.8rem;
+            padding: 6px 10px;
+            font-size: 0.82rem;
+            border-radius: 6px;
         }
 
         .row-gap {
@@ -176,10 +185,10 @@
 
         /* Announcements */
         .announcement-card {
-            background: #121218;
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: #111116;
+            border: 1px solid rgba(255, 255, 255, 0.16);
             border-radius: 10px;
-            padding: 12px 14px;
+            padding: 13px 16px;
             margin-top: 12px;
             display: flex;
             justify-content: space-between;
@@ -188,65 +197,66 @@
         }
 
         .announcement-meta {
-            font-size: 0.8rem;
-            color: #bbbbbb;
-            margin-top: 4px;
+            font-size: 0.82rem;
+            color: #a1a1aa;
+            margin-top: 5px;
             font-family: 'Roboto Mono', monospace;
         }
 
         /* Schedule Cards */
         .period-box {
-            background: #121218;
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: #111116;
+            border: 1px solid rgba(255, 255, 255, 0.16);
             border-radius: 12px;
-            padding: 14px;
+            padding: 15px;
         }
 
         .period-box h4 {
             margin-bottom: 10px;
-            color: #ff5252;
+            color: #ff3b3b;
+            font-size: 1.05rem;
         }
 
         .field-group {
-            margin-bottom: 10px;
+            margin-bottom: 11px;
         }
 
-        /* Rosters & Drag-and-Drop */
+        /* Student Rosters */
         .roster-box {
-            background: #121218;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 12px;
-            padding: 14px;
+            background: #0d0d11;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 14px;
+            padding: 16px;
         }
 
         .roster-box h4 {
-            margin-bottom: 10px;
-            font-size: 1.05rem;
+            margin-bottom: 12px;
+            font-size: 1.08rem;
+            color: #ffffff;
         }
 
         .add-student-row {
             display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 8px;
-            margin-bottom: 12px;
+            grid-template-columns: 1fr 120px;
+            gap: 10px;
+            margin-bottom: 14px;
         }
 
         .roster-list {
-            max-height: 390px;
+            max-height: 410px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 7px;
+            gap: 8px;
             padding: 6px;
             border-radius: 10px;
-            background: #0b0b0f;
-            border: 1px dashed rgba(255, 255, 255, 0.12);
-            transition: border-color 0.15s ease, background 0.15s ease;
+            background: #08080b;
+            border: 1px solid rgba(255, 255, 255, 0.12);
         }
 
         .roster-list.drag-over-list {
-            border-color: #ff2a2a;
-            background: rgba(255, 42, 42, 0.08);
+            border-color: #ff2626;
+            box-shadow: inset 0 0 14px rgba(255, 38, 38, 0.35);
         }
 
         .roster-item {
@@ -254,13 +264,16 @@
             justify-content: space-between;
             align-items: center;
             gap: 8px;
-            background: #171720;
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: #14141a;
+            border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: 8px;
-            padding: 8px 10px;
+            padding: 9px 12px;
             cursor: grab;
             user-select: none;
-            transition: transform 0.1s ease, opacity 0.15s ease, border-color 0.15s ease;
+        }
+
+        .roster-item:hover {
+            border-color: rgba(255, 38, 38, 0.55);
         }
 
         .roster-item:active {
@@ -269,18 +282,17 @@
 
         .roster-item.dragging {
             opacity: 0.4;
-            border-style: dashed;
         }
 
         .roster-item.drag-over-top {
-            border-top: 3px solid #ff2a2a;
+            border-top: 3px solid #ff2626;
         }
 
         .student-label {
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 0.92rem;
+            font-size: 0.95rem;
             min-width: 0;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -288,14 +300,14 @@
         }
 
         .drag-handle {
-            color: #999999;
-            font-size: 0.95rem;
+            color: #9ca3af;
+            font-size: 0.9rem;
             flex-shrink: 0;
         }
 
         .student-actions {
             display: flex;
-            gap: 4px;
+            gap: 5px;
             flex-shrink: 0;
         }
 
@@ -305,10 +317,10 @@
             justify-content: space-between;
             align-items: center;
             gap: 10px;
-            background: #121218;
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: #111116;
+            border: 1px solid rgba(255, 255, 255, 0.16);
             border-radius: 8px;
-            padding: 10px 12px;
+            padding: 10px 14px;
             margin-top: 10px;
         }
 
@@ -316,21 +328,21 @@
         .save-bar {
             position: sticky;
             bottom: 14px;
-            background: rgba(18, 18, 25, 0.97);
-            border: 1.5px solid #ff2a2a;
+            background: #0d0d12;
+            border: 1.5px solid #ff2626;
             border-radius: 14px;
-            padding: 14px 18px;
+            padding: 14px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 12px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
+            box-shadow: 0 0 20px rgba(255, 38, 38, 0.3);
             z-index: 20;
         }
 
         #statusMessage {
-            font-size: 0.9rem;
-            color: #dddddd;
+            font-size: 0.92rem;
+            color: #e4e4e7;
         }
 
         @media (max-width: 900px) {
@@ -349,7 +361,7 @@
             <a href="index.html" class="nav-link">View Live Schedule</a>
         </div>
 
-        <!-- GitHub Config & Token -->
+        <!-- GitHub Repository Connection -->
         <section class="panel">
             <h2 class="panel-title">GitHub Repository Connection</h2>
             <div class="auth-row">
@@ -402,23 +414,23 @@
             <div id="scheduleEditor" class="grid-4"></div>
         </section>
 
-        <!-- Student Rosters with Drag & Drop -->
+        <!-- Student Rosters -->
         <section class="panel">
-            <h2 class="panel-title">Student Rosters (Drag to Reorder or Move Between Blocks)</h2>
+            <h2 class="panel-title">Student Rosters (Reorder, Delete, or Move Blocks)</h2>
             <div class="grid-2">
                 <div class="roster-box">
-                    <h4>Block X Members</h4>
+                    <h4>Block X Members:</h4>
                     <div class="add-student-row">
-                        <input type="text" id="newBlockXInput" placeholder="Add student to Block X...">
+                        <input type="text" id="newBlockXInput" placeholder="Add student name...">
                         <button type="button" id="addBlockXBtn">Add</button>
                     </div>
                     <div id="blockXList" class="roster-list" data-block="X"></div>
                 </div>
 
                 <div class="roster-box">
-                    <h4>Block Y Members</h4>
+                    <h4>Block Y Members:</h4>
                     <div class="add-student-row">
-                        <input type="text" id="newBlockYInput" placeholder="Add student to Block Y...">
+                        <input type="text" id="newBlockYInput" placeholder="Add student name...">
                         <button type="button" id="addBlockYBtn">Add</button>
                     </div>
                     <div id="blockYList" class="roster-list" data-block="Y"></div>
@@ -445,7 +457,7 @@
                     <input type="text" id="holidayReasonInput" placeholder="e.g., Winter Break / Teacher Workday">
                 </div>
             </div>
-            <button type="button" id="addHolidayBtn" style="margin-top: 10px;">Add Holiday Date</button>
+            <button type="button" id="addHolidayBtn" style="margin-top: 12px;">Add Holiday Date</button>
             <div id="holidaysList"></div>
         </section>
 
@@ -474,7 +486,7 @@
         function setStatus(msg, isError = false) {
             const el = document.getElementById('statusMessage');
             el.textContent = msg;
-            el.style.color = isError ? '#ff6b6b' : '#dddddd';
+            el.style.color = isError ? '#ff6b6b' : '#e4e4e7';
         }
 
         function normalizeData(raw) {
@@ -789,10 +801,8 @@
         }
 
         function renderRosters() {
-            const xList = document.getElementById('blockXList');
-            const yList = document.getElementById('blockYList');
-            buildRosterList(xList, 'X');
-            buildRosterList(yList, 'Y');
+            buildRosterList(document.getElementById('blockXList'), 'X');
+            buildRosterList(document.getElementById('blockYList'), 'Y');
         }
 
         function addStudent(blockKey, inputId) {
