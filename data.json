@@ -45,44 +45,49 @@
       "expiresAt": "2026-12-18 11:05:00"
     },
     {
-      "title": "SMCS 2029 News",
-      "detail": "Falconia Groups have been revealed. Go to Mr. Kingman's Canvas class -> Modules -> Module 7a: Falcos5 Data -> Falconia groups.png",
-      "expiresAt": "2026-12-31 23:59:59"
-    },
-    {
       "title": "Adv. Science 4: Biology",
       "detail": "The Lift-a-Flap Biological System posters are due by end of class on December 22.",
       "expiresAt": "2026-12-22 11:05:00"
+    },
+    {
+      "title": "Adv. Science 3: ESS",
+      "detail": "The talk with Dr. Simon Su from NIST is today.",
+      "expiresAt": "2026-12-22 11:05:00"
+    },
+    {
+      "title": "SMCS 2029 News",
+      "detail": "Falconia Groups have been revealed. Go to Mr. Kingman's Canvas class -> Modules -> Module 7a: Falcos5 Data -> Falconia groups.png. They take effect after Winter Break.",
+      "expiresAt": "2026-12-31 23:59:59"
     }
   ],
   "schedule": [
     {
       "period": "1",
-      "blockXTitle": "Adv. Science 3: ESS",
-      "blockXRoom": "1708 Kingman",
+      "blockXTitle": "Foundations of Technology",
+      "blockXRoom": "1620 Lees",
       "blockYTitle": "Adv. Science 4: Biology",
       "blockYRoom": "2614 Yu"
     },
     {
       "period": "2",
+      "blockXTitle": "Adv. Science 4: Biology",
+      "blockXRoom": "2614 Yu",
+      "blockYTitle": "Foundations of Technology",
+      "blockYRoom": "1620 Lees"
+    },
+    {
+      "period": "3",
       "blockXTitle": "Algorithms & Data Structures",
       "blockXRoom": "1702 Hallisey",
       "blockYTitle": "Adv. Science 3: ESS",
       "blockYRoom": "1708 Kingman"
     },
     {
-      "period": "3",
-      "blockXTitle": "Foundations of Technology",
-      "blockXRoom": "1620 Lees",
+      "period": "4",
+      "blockXTitle": "Adv. Science 3: ESS",
+      "blockXRoom": "1708 Kingman",
       "blockYTitle": "Algorithms & Data Structures",
       "blockYRoom": "1702 Hallisey"
-    },
-    {
-      "period": "4",
-      "blockXTitle": "Adv. Science 4: Biology",
-      "blockXRoom": "2614 Yu",
-      "blockYTitle": "Foundations of Technology",
-      "blockYRoom": "1620 Lees"
     }
   ],
   "blockXMembers": [
