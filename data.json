@@ -40,105 +40,193 @@
   ],
   "announcements": [
     {
-      "title": "Algorithms & Data Structures",
-      "detail": "The AlgoRHYTHMS performance will be from Periods 1-4 in the Auditorium.",
-      "expiresAt": "2026-12-23 09:51:00"
-    },
-    {
       "title": "SMCS 2029 News",
-      "detail": "Falconia Groups have been revealed. Go to Mr. Kingman's Canvas class -> Modules -> Module 7a: Falcos5 Data -> Falconia groups.png. They take effect after Winter Break.",
+      "detail": "Falconia Groups have been revealed. They take effect after Winter Break.",
       "expiresAt": "2026-12-31 23:59:59"
     }
   ],
   "schedule": [
     {
       "period": "1",
-      "blockXTitle": "AlgoRHYTHMS",
-      "blockXRoom": "Auditorium",
-      "blockYTitle": "AlgoRHYTHMS",
-      "blockYRoom": "Auditorium"
+      "blockXTitle": "Enjoy",
+      "blockXRoom": "Enjoy",
+      "blockYTitle": "Enjoy",
+      "blockYRoom": "Enjoy"
     },
     {
       "period": "2",
-      "blockXTitle": "AlgoRHYTHMS",
-      "blockXRoom": "Auditorium",
-      "blockYTitle": "AlgoRHYTHMS",
-      "blockYRoom": "Auditorium"
+      "blockXTitle": "Enjoy",
+      "blockXRoom": "Enjoy",
+      "blockYTitle": "Enjoy",
+      "blockYRoom": "Enjoy"
     },
     {
       "period": "3",
-      "blockXTitle": "AlgoRHYTHMS",
-      "blockXRoom": "Auditorium",
-      "blockYTitle": "AlgoRHYTHMS",
-      "blockYRoom": "Auditorium"
+      "blockXTitle": "Enjoy",
+      "blockXRoom": "Enjoy",
+      "blockYTitle": "Enjoy",
+      "blockYRoom": "Enjoy"
     },
     {
       "period": "4",
-      "blockXTitle": "AlgoRHYTHMS",
-      "blockXRoom": "Auditorium",
-      "blockYTitle": "AlgoRHYTHMS",
-      "blockYRoom": "Auditorium"
+      "blockXTitle": "Enjoy",
+      "blockXRoom": "Enjoy",
+      "blockYTitle": "Enjoy",
+      "blockYRoom": "Enjoy"
     }
   ],
   "blockXMembers": [
-    "Sanjana Amara",
-    "Calvin Aquino",
-    "Ness Bentil",
-    "Cynthia Biruk",
-    "Justin Cheung",
-    "Mayukh Dantuluri",
-    "Aaruj Datar",
-    "Austin Egodahewage",
-    "Rian Ganesh",
-    "Sachin Gupte",
     "Shawn Hettiarachchi",
-    "Edward Hou",
-    "Patrick Hyland",
-    "Brindha Mahadevan",
-    "Sifali Maskey",
-    "Ananya Mulukutla",
-    "Dez Murdock",
-    "Kidus Peter",
-    "Shrika Pilli",
+    "Charan Kamana",
     "Yeona Plotkin",
-    "Jiya Rao",
+    "Arin Yeo",
+    "Eliel Arellano",
+    "Justin Cheung",
+    "Rian Ganesh",
+    "Soaren Leff",
+    "Aarna Khanna",
     "Emma Shi",
+    "Riti Thakkar",
     "Sandeep Thimmasamudram",
+    "Miriam Baron",
+    "Summit Lu",
+    "Ananya Mulukutla",
     "Aneesh Thota",
-    "Maithili Uniyal",
-    "Caden Wang",
-    "Chrystina Wang",
-    "Jingwei Zhao"
+    "Mayukh Dantuluri",
+    "Ray He",
+    "Jaden Mosley",
+    "Caleb Yo",
+    "Arjun Devaguptapu",
+    "Ryan Highfill",
+    "Jiya Rao",
+    "Calvin Aquino",
+    "Rowel Mondal",
+    "Jingwei Zhao",
+    "Chandana Aradhya",
+    "Zuhair Loya",
+    "Shrika Pilli"
   ],
   "blockYMembers": [
-    "Chandana Aradhya",
-    "Eliel Arellano",
-    "Vedant Arrola",
-    "Miriam Baron",
-    "Lin Heng Chen",
-    "William Ding",
-    "Shruti Deshpande",
-    "Arjun Devaguptapu",
-    "Lucas Galescu",
-    "Ray He",
-    "Ryan Highfill",
-    "Charan Kamana",
-    "Aarna Khanna",
-    "Soaren Leff",
-    "Zuhair Loya",
-    "Summit Lu",
-    "Rowel Mondal",
-    "Jaden Mosley",
-    "Mahadevan Nair",
+    "Sachin Gupte",
+    "Dez Murdock",
     "Pranay Panakal",
-    "Divya Prabhu",
     "Anika Rajeev",
-    "Srilaasya Samineni",
-    "Keershika Suji Sudhakar Jeyasri",
-    "Riti Thakkar",
+    "Ness Bentil",
+    "Aaruj Datar",
+    "Shruti Deshpande",
+    "Chrystina Wang",
+    "Lucas Galescu",
+    "Edward Hou",
+    "Brindha Mahadevan",
     "Hoda Timaji",
+    "VeDON'T Arrola",
+    "Sifali Maskey",
+    "Kidus Peter",
+    "Maithili Uniyal",
+    "Mahadevan Nair",
+    "Divya Prabhu",
+    "Caden Wang",
+    "Lin Heng Chen",
+    "Srilaasya Samineni",
     "Kaya Vallejos Duarte",
-    "Arin Yeo",
-    "Caleb Yo"
+    "William Ding",
+    "Austin Egodahewage",
+    "Keershika Suji Sudhakar Jeyasri",
+    "Sanjana Amara",
+    "Cynthia Biruk",
+    "Patrick Hyland"
+  ],
+  "blockXGroups": [
+    [
+      "Shawn Hettiarachchi",
+      "Charan Kamana",
+      "Yeona Plotkin",
+      "Arin Yeo"
+    ],
+    [
+      "Eliel Arellano",
+      "Justin Cheung",
+      "Rian Ganesh",
+      "Soaren Leff"
+    ],
+    [
+      "Aarna Khanna",
+      "Emma Shi",
+      "Riti Thakkar",
+      "Sandeep Thimmasamudram"
+    ],
+    [
+      "Miriam Baron",
+      "Summit Lu",
+      "Ananya Mulukutla",
+      "Aneesh Thota"
+    ],
+    [
+      "Mayukh Dantuluri",
+      "Ray He",
+      "Jaden Mosley",
+      "Caleb Yo"
+    ],
+    [
+      "Arjun Devaguptapu",
+      "Ryan Highfill",
+      "Jiya Rao"
+    ],
+    [
+      "Calvin Aquino",
+      "Rowel Mondal",
+      "Jingwei Zhao"
+    ],
+    [
+      "Chandana Aradhya",
+      "Zuhair Loya",
+      "Shrika Pilli"
+    ]
+  ],
+  "blockYGroups": [
+    [
+      "Sachin Gupte",
+      "Dez Murdock",
+      "Pranay Panakal",
+      "Anika Rajeev"
+    ],
+    [
+      "Ness Bentil",
+      "Aaruj Datar",
+      "Shruti Deshpande",
+      "Chrystina Wang"
+    ],
+    [
+      "Lucas Galescu",
+      "Edward Hou",
+      "Brindha Mahadevan",
+      "Hoda Timaji"
+    ],
+    [
+      "VeDON'T Arrola",
+      "Sifali Maskey",
+      "Kidus Peter",
+      "Maithili Uniyal"
+    ],
+    [
+      "Mahadevan Nair",
+      "Divya Prabhu",
+      "Caden Wang"
+    ],
+    [
+      "Lin Heng Chen",
+      "Srilaasya Samineni",
+      "Kaya Vallejos Duarte"
+    ],
+    [
+      "William Ding",
+      "Austin Egodahewage",
+      "Keershika Suji Sudhakar Jeyasri"
+    ],
+    [
+      "Sanjana Amara",
+      "Cynthia Biruk",
+      "Patrick Hyland"
+    ]
   ]
 }
