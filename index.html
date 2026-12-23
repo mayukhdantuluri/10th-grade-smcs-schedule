@@ -44,12 +44,13 @@
             </div>
         </div>
 
-        <!-- Content Grid: 8 Block X Group Columns | Center Schedule | 8 Block Y Group Columns -->
+        <!-- Content Grid -->
         <main class="content-grid">
 
-            <!-- LEFT: 8 Block X Group Columns -->
-            <section id="blockXGroupsContainer" class="groups-side-grid" aria-label="Block X Groups">
-                <!-- Populated dynamically by script.js -->
+            <!-- LEFT COLUMN: Stacked Block X Groups (X1 - X8) -->
+            <section class="card members-card" id="blockXCard">
+                <h3>Block X Groups</h3>
+                <div id="blockXGroupsContainer" class="stacked-groups-list"></div>
             </section>
 
             <!-- CENTER COLUMN: Date, Daily Schedule & Live Clock -->
@@ -129,15 +130,16 @@
 
             </section>
 
-            <!-- RIGHT: 8 Block Y Group Columns -->
-            <section id="blockYGroupsContainer" class="groups-side-grid" aria-label="Block Y Groups">
-                <!-- Populated dynamically by script.js -->
+            <!-- RIGHT COLUMN: Stacked Block Y Groups (Y1 - Y8) -->
+            <section class="card members-card" id="blockYCard">
+                <h3>Block Y Groups</h3>
+                <div id="blockYGroupsContainer" class="stacked-groups-list"></div>
             </section>
 
         </main>
     </div>
 
     <!-- External JavaScript -->
-    <script src="script.js?v=10.0"></script>
+    <script src="script.js?v=11.0"></script>
 </body>
 </html>
