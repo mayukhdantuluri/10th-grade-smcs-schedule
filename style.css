@@ -1,4 +1,12 @@
-@import url('https://fonts.cdnfonts.com/css/digital-7');
+@font-face {
+    font-family: 'DSEG7';
+    src: url('DSEG7Classic-Bold.woff2') format('woff2'),
+         url('https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff2') format('woff2'),
+         url('https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff') format('woff'),
+         url('https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
 
 /* Reset & Universal Setup */
 * {
@@ -92,7 +100,7 @@ body {
 .xbox-banner {
     display: flex;
     align-items: center;
-    background-color: #b80d19; /* Xbox Red */
+    background-color: #b80d19;
     height: 50px;
     width: 50px;
     max-width: 96vw;
@@ -124,7 +132,6 @@ body {
     object-fit: contain;
 }
 
-/* Centered Text Box Container */
 .xbox-text-box {
     display: flex;
     flex-direction: column;
@@ -145,7 +152,6 @@ body {
     opacity: 1;
 }
 
-/* Line 1: Bold title (Middle Aligned) */
 .xbox-title {
     font-weight: 700;
     font-size: 1.05rem;
@@ -154,7 +160,6 @@ body {
     text-align: center;
 }
 
-/* Line 2: Regular detail (Middle Aligned) */
 .xbox-detail {
     font-weight: 400;
     font-size: 0.95rem;
@@ -171,17 +176,38 @@ body {
     display: grid;
     grid-template-columns: 300px 1fr 300px; 
     gap: 20px;
-    align-items: stretch;
+    align-items: start;
     width: 100%;
     max-width: 100%;
 }
 
-/* Shared Card Styling */
+.groups-column-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.side-column-heading {
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
+}
+
+.stacked-group-boxes {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Shared Card Styling (Individual Group Box & Schedule Card) */
 .card {
     background: rgba(0, 0, 0, 0.88);
     border: 2px solid #ffffff;
     border-radius: 20px;
-    padding: 20px;
+    padding: 18px 20px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.9);
     width: 100%;
     opacity: 0.85;
@@ -189,39 +215,13 @@ body {
     box-sizing: border-box;
 }
 
-/* Student Members Columns Header */
-.members-card h3 {
+.group-box-card h4 {
     text-align: center;
-    font-size: 1.3rem;
+    font-size: 1.15rem;
     font-weight: 700;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
 }
 
-/* Stacked Groups Inside Left & Right Columns */
-.stacked-groups-list {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.group-block {
-    border-top: 1px solid rgba(255, 255, 255, 0.25);
-    padding-top: 10px;
-}
-
-.group-block:first-child {
-    border-top: none;
-    padding-top: 0;
-}
-
-.group-block-title {
-    font-size: 1rem;
-    font-weight: 700;
-    color: #ff4d4d;
-    margin-bottom: 6px;
-}
-
-/* Student Members List Formatting */
 .members-list {
     list-style: none; 
     counter-reset: member-counter; 
@@ -251,14 +251,13 @@ body {
 .members-list li.empty-group {
     counter-increment: none;
     color: #999999;
-    padding-left: 10px;
+    justify-content: center;
 }
 
 .members-list li.empty-group::before {
     content: none;
 }
 
-/* Schedule Card (Center) */
 .schedule-card {
     text-align: center;
     padding: 25px 20px;
@@ -268,7 +267,6 @@ body {
     margin-bottom: 20px;
 }
 
-/* Date in Roboto Mono */
 .date-mono {
     font-family: 'Roboto Mono', monospace;
     font-size: 2.5rem;
@@ -276,7 +274,6 @@ body {
     letter-spacing: -1px;
 }
 
-/* Day of Week in standard Roboto */
 .day-roboto {
     font-family: 'Roboto', sans-serif;
     font-size: 1.3rem;
@@ -284,7 +281,6 @@ body {
     margin-top: 4px;
 }
 
-/* Schedule Grid Inside Center Card (3 Columns) */
 .schedule-grid {
     display: grid;
     grid-template-columns: 1fr 60px 1fr;
@@ -320,10 +316,11 @@ body {
     margin-top: 3px;
 }
 
-/* 24-Hour Live Clock (DSEG7 / Digital-7) */
+/* 24-Hour Live Clock (DSEG7) */
 .time-mono {
-    font-family: 'Digital-7', 'DSEG7', monospace !important;
+    font-family: 'DSEG7', monospace !important;
     font-size: 5.5rem;
+    font-weight: bold;
     color: #ff1a1a;
     margin-top: 25px;
     letter-spacing: 6px;
@@ -333,7 +330,6 @@ body {
         0 0 35px rgba(255, 26, 26, 0.5);
 }
 
-/* No School Banner */
 .no-school-banner {
     padding: 20px 10px;
 }
