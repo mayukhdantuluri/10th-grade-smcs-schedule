@@ -170,7 +170,7 @@ body {
 }
 
 /* ===========================================================================
-   Main Layout Grid: Independent columns with even spacing + synced row tops
+   Main Layout Grid: Left Group Column | Center Schedule | Right Group Column
    =========================================================================== */
 .content-grid {
     display: grid;
@@ -437,4 +437,22 @@ body {
     }
 
     .col-header {
-        font-size: 0.88
+        font-size: 0.88rem;
+    }
+
+    .period-num {
+        font-size: 1.15rem;
+    }
+
+    .class-title {
+        font-size: 0.78rem;
+    }
+
+    .class-room {
+        font-size: 0.68rem;
+    }
+
+    .members-list {
+        font-size: 0.85rem;
+    }
+}
