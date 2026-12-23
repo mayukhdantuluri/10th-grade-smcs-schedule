@@ -41,12 +41,12 @@
   "announcements": [
     {
       "title": "Algorithms & Data Structures",
-      "detail": "The AlgoRHYTHMS performance will be from Periods 1-4 in the Auditorium",
+      "detail": "The AlgoRHYTHMS performance will be from Periods 1-4 in the Auditorium.",
       "expiresAt": "2026-12-23 09:51:00"
     },
     {
       "title": "SMCS 2029 News",
-      "detail": "Falconia Groups have been revealed. Go to Mr. Kingman's Canvas class -> Modules -> Module 7a: Falcos5 Data -> Falconia groups.png. They take effect after Winter Break.",
+      "detail": "Falconia Groups have been revealed. Go to Mr. Kingman's Canvas class -> Modules -> Module 7a: Falcos5 Data -> Falconia groups.png. They take effect after Winter Break, which is when the project really kicks off.",
       "expiresAt": "2026-12-31 23:59:59"
     }
   ],
