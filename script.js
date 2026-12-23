@@ -22,7 +22,7 @@ function resolveBlockGroups(groups, fallbackFlatList) {
     return result;
 }
 
-function renderStackedGroups(containerId, blockLetter, groups) {
+function renderGroupBoxCards(containerId, blockLetter, groups) {
     const container = document.getElementById(containerId);
     if (!container) return;
 
@@ -34,8 +34,8 @@ function renderStackedGroups(containerId, blockLetter, groups) {
             : `<li class="empty-group">None</li>`;
 
         html += `
-            <div class="group-block">
-                <div class="group-block-title">${blockLetter}${g + 1}</div>
+            <div class="card group-box-card">
+                <h4>Group ${blockLetter}${g + 1}</h4>
                 <ol class="members-list">${itemsHtml}</ol>
             </div>
         `;
@@ -56,11 +56,11 @@ async function loadSiteData() {
             return isNaN(expiryDate) || now <= expiryDate;
         });
 
-        // Populate Stacked Block X Groups (X1-X8) & Block Y Groups (Y1-Y8)
+        // Populate Individual Group Boxes (Group X1-X8 & Group Y1-Y8)
         const blockXGroups = resolveBlockGroups(SITE_DATA.blockXGroups, SITE_DATA.blockXMembers);
         const blockYGroups = resolveBlockGroups(SITE_DATA.blockYGroups, SITE_DATA.blockYMembers);
-        renderStackedGroups('blockXGroupsContainer', 'X', blockXGroups);
-        renderStackedGroups('blockYGroupsContainer', 'Y', blockYGroups);
+        renderGroupBoxCards('blockXGroupsContainer', 'X', blockXGroups);
+        renderGroupBoxCards('blockYGroupsContainer', 'Y', blockYGroups);
 
         // Populate Block Schedule Grid
         if (SITE_DATA.schedule) {
