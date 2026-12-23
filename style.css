@@ -262,7 +262,7 @@ body {
 
 .day-roboto {
     font-family: 'Roboto', sans-serif;
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     color: #cccccc;
     margin-top: 4px;
 }
@@ -272,6 +272,7 @@ body {
     grid-template-columns: 1fr 60px 1fr;
     gap: 18px 10px;
     align-items: center;
+    margin-top: 20px;
 }
 
 .col-header {
@@ -308,7 +309,7 @@ body {
     font-size: 5rem;
     font-weight: bold;
     color: #ffffff;
-    margin-top: 45px;
+    margin-top: 50px;
     letter-spacing: 6px;
     text-shadow: 
         0 0 10px rgba(255, 26, 26, 0.9),
