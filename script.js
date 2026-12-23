@@ -4,12 +4,50 @@
 
 let ANNOUNCEMENTS = [];
 let SITE_DATA = {};
+const GROUP_COUNT = 8;
+
+function resolveBlockGroups(groups, fallbackFlatList) {
+    const result = Array.from({ length: GROUP_COUNT }, () => []);
+    if (Array.isArray(groups) && groups.length > 0) {
+        for (let i = 0; i < GROUP_COUNT; i++) {
+            result[i] = Array.isArray(groups[i]) ? groups[i] : [];
+        }
+        return result;
+    }
+    if (Array.isArray(fallbackFlatList) && fallbackFlatList.length > 0) {
+        fallbackFlatList.forEach((student, idx) => {
+            result[idx % GROUP_COUNT].push(student);
+        });
+    }
+    return result;
+}
+
+function renderGroupColumns(containerId, blockLetter, groups) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    let html = "";
+    for (let g = 0; g < GROUP_COUNT; g++) {
+        const members = groups[g] || [];
+        const itemsHtml = members.length
+            ? members.map(name => `<li>${name}</li>`).join("")
+            : `<li class="empty-group">None</li>`;
+
+        html += `
+            <div class="card group-column-card">
+                <h3>${blockLetter}${g + 1}</h3>
+                <ol class="members-list">${itemsHtml}</ol>
+            </div>
+        `;
+    }
+    container.innerHTML = html;
+}
 
 async function loadSiteData() {
     try {
         let response = await fetch('data.json?v=' + Date.now());
         SITE_DATA = await response.json();
-        
+
         // Filter out expired announcements based on current time
         const now = new Date();
         ANNOUNCEMENTS = (SITE_DATA.announcements || []).filter(ann => {
@@ -17,18 +55,12 @@ async function loadSiteData() {
             let expiryDate = new Date(ann.expiresAt.replace(' ', 'T'));
             return isNaN(expiryDate) || now <= expiryDate;
         });
-        
-        // Populate Block X Members
-        const blockXList = document.querySelector('.content-grid .card:nth-child(1) .members-list');
-        if (blockXList && SITE_DATA.blockXMembers) {
-            blockXList.innerHTML = SITE_DATA.blockXMembers.map(name => `<li>${name}</li>`).join('');
-        }
 
-        // Populate Block Y Members
-        const blockYList = document.querySelector('.content-grid .card:nth-child(3) .members-list');
-        if (blockYList && SITE_DATA.blockYMembers) {
-            blockYList.innerHTML = SITE_DATA.blockYMembers.map(name => `<li>${name}</li>`).join('');
-        }
+        // Populate 8 Block X Group Columns & 8 Block Y Group Columns
+        const blockXGroups = resolveBlockGroups(SITE_DATA.blockXGroups, SITE_DATA.blockXMembers);
+        const blockYGroups = resolveBlockGroups(SITE_DATA.blockYGroups, SITE_DATA.blockYMembers);
+        renderGroupColumns('blockXGroupsContainer', 'X', blockXGroups);
+        renderGroupColumns('blockYGroupsContainer', 'Y', blockYGroups);
 
         // Populate Block Schedule Grid
         if (SITE_DATA.schedule) {
@@ -108,7 +140,7 @@ function updateDate() {
 
     // Determine if today has no school
     let isNoSchool = (now.getDay() === 0 || now.getDay() === 6);
-    let reasonText = "Weekend";
+    let reasonText = "Weekend - No School Today!";
 
     if (SITE_DATA.forceNoSchool) {
         isNoSchool = true;
