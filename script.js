@@ -22,25 +22,75 @@ function resolveBlockGroups(groups, fallbackFlatList) {
     return result;
 }
 
-function renderGroupBoxCards(containerId, blockLetter, groups) {
-    const container = document.getElementById(containerId);
-    if (!container) return;
+function buildGroupCardHtml(blockLetter, groupNumber, members) {
+    const itemsHtml = members.length
+        ? members.map(name => `<li>${name}</li>`).join("")
+        : `<li class="empty-group">None</li>`;
 
-    let html = "";
-    for (let g = 0; g < GROUP_COUNT; g++) {
-        const members = groups[g] || [];
-        const itemsHtml = members.length
-            ? members.map(name => `<li>${name}</li>`).join("")
-            : `<li class="empty-group">None</li>`;
+    return `
+        <div class="card group-box-card" id="card${blockLetter}${groupNumber}">
+            <h4>Group ${blockLetter}${groupNumber}</h4>
+            <ol class="members-list">${itemsHtml}</ol>
+        </div>
+    `;
+}
 
-        html += `
-            <div class="card group-box-card">
-                <h4>Group ${blockLetter}${g + 1}</h4>
-                <ol class="members-list">${itemsHtml}</ol>
-            </div>
-        `;
+function syncHorizontalGroupAlignment() {
+    for (let g = 1; g <= GROUP_COUNT; g++) {
+        const leftCard = document.getElementById(`cardX${g}`);
+        const rightCard = document.getElementById(`cardY${g}`);
+        if (!leftCard || !rightCard) continue;
+
+        leftCard.style.marginTop = "";
+        rightCard.style.marginTop = "";
+
+        if (window.innerWidth <= 1200) continue;
+
+        const leftTop = leftCard.getBoundingClientRect().top;
+        const rightTop = rightCard.getBoundingClientRect().top;
+        const diff = leftTop - rightTop;
+
+        if (diff > 0.5) {
+            rightCard.style.marginTop = `${diff}px`;
+        } else if (diff < -0.5) {
+            leftCard.style.marginTop = `${-diff}px`;
+        }
     }
-    container.innerHTML = html;
+}
+
+function renderGroupColumns(blockXGroups, blockYGroups) {
+    const mainGrid = document.getElementById("scheduleMainGrid");
+    const scheduleCard = document.querySelector(".schedule-card");
+    if (!mainGrid || !scheduleCard) return;
+
+    let leftStack = document.getElementById("blockXSideStack");
+    let rightStack = document.getElementById("blockYSideStack");
+
+    if (!leftStack) {
+        leftStack = document.createElement("div");
+        leftStack.id = "blockXSideStack";
+        leftStack.className = "groups-side-stack";
+        mainGrid.prepend(leftStack);
+    }
+
+    if (!rightStack) {
+        rightStack = document.createElement("div");
+        rightStack.id = "blockYSideStack";
+        rightStack.className = "groups-side-stack";
+        scheduleCard.after(rightStack);
+    }
+
+    let leftHtml = "";
+    let rightHtml = "";
+    for (let g = 0; g < GROUP_COUNT; g++) {
+        leftHtml += buildGroupCardHtml("X", g + 1, blockXGroups[g] || []);
+        rightHtml += buildGroupCardHtml("Y", g + 1, blockYGroups[g] || []);
+    }
+
+    leftStack.innerHTML = leftHtml;
+    rightStack.innerHTML = rightHtml;
+
+    requestAnimationFrame(syncHorizontalGroupAlignment);
 }
 
 async function loadSiteData() {
@@ -56,11 +106,10 @@ async function loadSiteData() {
             return isNaN(expiryDate) || now <= expiryDate;
         });
 
-        // Populate Individual Group Boxes (Group X1-X8 & Group Y1-Y8)
+        // Populate Left & Right Stacked Group Columns (X1-X8 & Y1-Y8)
         const blockXGroups = resolveBlockGroups(SITE_DATA.blockXGroups, SITE_DATA.blockXMembers);
         const blockYGroups = resolveBlockGroups(SITE_DATA.blockYGroups, SITE_DATA.blockYMembers);
-        renderGroupBoxCards('blockXGroupsContainer', 'X', blockXGroups);
-        renderGroupBoxCards('blockYGroupsContainer', 'Y', blockYGroups);
+        renderGroupColumns(blockXGroups, blockYGroups);
 
         // Populate Block Schedule Grid
         if (SITE_DATA.schedule) {
@@ -90,6 +139,7 @@ async function loadSiteData() {
 
         // Re-run date check now that data is loaded
         updateDate();
+        requestAnimationFrame(syncHorizontalGroupAlignment);
 
         // Trigger banner once data is loaded
         cycleXboxBanner();
@@ -241,8 +291,11 @@ function cycleXboxBanner() {
 // ===========================================================================
 
 document.addEventListener("DOMContentLoaded", () => {
+    const emptyGroups = Array.from({ length: GROUP_COUNT }, () => []);
+    renderGroupColumns(emptyGroups, emptyGroups);
     updateClock();
     updateDate();
     setInterval(updateClock, 1000);
+    window.addEventListener("resize", syncHorizontalGroupAlignment);
     loadSiteData();
 });
