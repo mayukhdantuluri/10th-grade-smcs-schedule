@@ -8,7 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background-color: #000; color: #fff; font-family: 'Roboto', sans-serif; padding: 30px 15px; max-width: 1360px; margin: 0 auto; }
+        body { background-color: #000; color: #fff; font-family: 'Roboto', sans-serif; padding: 30px 15px; max-width: 1100px; margin: 0 auto; }
         h1 { text-align: center; font-size: 2.8rem; font-weight: 900; color: #fff; text-shadow: 0 0 10px #ff1a1a, 0 0 20px #ff0000; margin-bottom: 25px; }
         h3 { color: #ff3333; margin-bottom: 15px; font-size: 1.3rem; }
         .card { background: rgba(20, 20, 20, 0.95); border: 2px solid #ffffff; border-radius: 16px; padding: 25px; margin-bottom: 25px; box-shadow: 0 8px 32px rgba(0,0,0,0.8); }
@@ -27,25 +27,22 @@
         .schedule-row { background: rgba(0,0,0,0.6); border: 1px solid #444; padding: 15px; border-radius: 10px; margin-bottom: 15px; }
         .schedule-row h4 { color: #fff; margin-bottom: 10px; font-size: 1.1rem; border-bottom: 1px solid #333; padding-bottom: 5px; }
 
-        .blocks-master-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-        .block-section { background: rgba(0,0,0,0.45); border: 1px solid #3a3a3a; border-radius: 12px; padding: 14px; }
-        .block-section-title { font-size: 1.1rem; font-weight: 700; color: #ff6666; margin-bottom: 12px; text-align: center; }
-
-        .groups-8-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-        .group-box { background: rgba(0,0,0,0.6); border: 1px solid #333; padding: 10px; border-radius: 8px; }
-        .group-header { font-size: 0.9rem; font-weight: 700; color: #ffb3b3; margin-bottom: 6px; }
-        .roster-list { min-height: 90px; max-height: 220px; overflow-y: auto; margin-top: 8px; border: 1px solid #333; border-radius: 6px; padding: 6px; background: #050505; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+        .roster-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .roster-column { background: rgba(0,0,0,0.5); border: 1px solid #333; padding: 15px; border-radius: 10px; display: flex; flex-direction: column; gap: 12px; }
+        .group-card-admin { background: rgba(10, 10, 10, 0.85); border: 1px solid #383838; border-radius: 8px; padding: 10px; }
+        .group-card-title { font-size: 0.95rem; font-weight: 700; color: #ff6666; margin-bottom: 6px; }
+        .roster-list { min-height: 75px; max-height: 220px; overflow-y: auto; margin-top: 8px; border: 1px solid #333; border-radius: 6px; padding: 6px; background: #050505; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
         .roster-list.drag-over-list { border-color: #ff1a1a; box-shadow: inset 0 0 10px rgba(255, 26, 26, 0.35); }
-        .roster-item { display: flex; align-items: center; justify-content: space-between; background: #151515; padding: 5px 8px; margin-bottom: 5px; border-radius: 6px; border: 1px solid #2a2a2a; cursor: grab; user-select: none; }
+        .roster-item { display: flex; align-items: center; justify-content: space-between; background: #151515; padding: 6px 10px; margin-bottom: 6px; border-radius: 6px; border: 1px solid #2a2a2a; cursor: grab; user-select: none; }
         .roster-item:last-child { margin-bottom: 0; }
         .roster-item:active { cursor: grabbing; }
         .roster-item.dragging { opacity: 0.4; border-style: dashed; }
         .roster-item.drag-over-top { border-top: 3px solid #ff1a1a; }
-        .roster-item span { font-size: 0.82rem; flex: 1; margin-right: 4px; word-break: break-word; }
+        .roster-item span { font-size: 0.88rem; flex: 1; margin-right: 6px; word-break: break-word; }
 
         .btn { background: #b80d19; color: #fff; border: none; padding: 14px 24px; font-size: 1.1rem; font-weight: 700; border-radius: 10px; cursor: pointer; width: 100%; box-shadow: 0 4px 18px rgba(184,13,25,0.7); transition: background 0.2s; }
         .btn:hover { background: #d91422; }
-        .btn-secondary { background: #333; padding: 4px 7px; font-size: 0.75rem; border-radius: 5px; cursor: pointer; color: #fff; border: 1px solid #555; }
+        .btn-secondary { background: #333; padding: 6px 10px; font-size: 0.8rem; border-radius: 6px; cursor: pointer; color: #fff; border: 1px solid #555; }
         .btn-secondary:hover { background: #444; }
         .btn-danger { background: #8b0000; border: none; color: #fff; }
         .btn-danger:hover { background: #a80000; }
@@ -53,8 +50,7 @@
         .announcement-box { background: rgba(0,0,0,0.5); border: 1px solid #333; padding: 15px; border-radius: 10px; margin-bottom: 15px; }
         .ann-actions { display: flex; gap: 8px; margin-top: 12px; }
         #status { text-align: center; font-weight: bold; margin-top: 15px; font-size: 1.1rem; }
-        @media(max-width: 1050px) { .blocks-master-grid { grid-template-columns: 1fr; } }
-        @media(max-width: 850px) { .groups-8-grid, .schedule-grid-admin, .holiday-box { grid-template-columns: 1fr; } }
+        @media(max-width: 850px) { .roster-grid, .schedule-grid-admin, .holiday-box { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -91,15 +87,15 @@
     </div>
 
     <div class="card">
-        <h3>Student Rosters — 8 Block X Groups &amp; 8 Block Y Groups (Drag to Reorder or Move Between Groups/Blocks)</h3>
-        <div class="blocks-master-grid">
-            <div class="block-section">
-                <div class="block-section-title">Block X (8 Groups)</div>
-                <div id="blockXGroupsGrid" class="groups-8-grid"></div>
+        <h3>Student Rosters (8 Stacked Groups per Block — Drag to Reorder or Move Groups/Blocks)</h3>
+        <div class="roster-grid">
+            <div class="roster-column">
+                <label style="margin-top:0;">Block X Groups (X1 – X8):</label>
+                <div id="blockXGroupsAdmin" style="display:flex; flex-direction:column; gap:10px;"></div>
             </div>
-            <div class="block-section">
-                <div class="block-section-title">Block Y (8 Groups)</div>
-                <div id="blockYGroupsGrid" class="groups-8-grid"></div>
+            <div class="roster-column">
+                <label style="margin-top:0;">Block Y Groups (Y1 – Y8):</label>
+                <div id="blockYGroupsAdmin" style="display:flex; flex-direction:column; gap:10px;"></div>
             </div>
         </div>
     </div>
@@ -120,7 +116,6 @@
         blockXGroups: Array.from({ length: GROUP_COUNT }, () => []),
         blockYGroups: Array.from({ length: GROUP_COUNT }, () => [])
     };
-
     let draggedMember = null; // { block: 'X' | 'Y', groupIndex: number, memberIndex: number }
 
     function createEmptyGroups() {
@@ -261,9 +256,9 @@
         });
         document.getElementById("scheduleContainer").innerHTML = schedHTML;
 
-        // 3. Render 8 Block X Groups & 8 Block Y Groups
-        renderBlockGroups('X', 'blockXGroupsGrid');
-        renderBlockGroups('Y', 'blockYGroupsGrid');
+        // 3. Render Stacked 8 Groups for Block X & Block Y
+        renderStackedAdminGroups('X', 'blockXGroupsAdmin');
+        renderStackedAdminGroups('Y', 'blockYGroupsAdmin');
     }
 
     function addHoliday() {
@@ -303,28 +298,28 @@
         renderUI();
     }
 
-    function renderBlockGroups(block, containerId) {
+    function renderStackedAdminGroups(block, containerId) {
         const container = document.getElementById(containerId);
         container.innerHTML = "";
+        const otherBlock = block === 'X' ? 'Y' : 'X';
 
         for (let g = 0; g < GROUP_COUNT; g++) {
             const members = getGroupArray(block, g);
-            const otherBlock = block === 'X' ? 'Y' : 'X';
 
-            const box = document.createElement("div");
-            box.className = "group-box";
+            const groupCard = document.createElement("div");
+            groupCard.className = "group-card-admin";
 
-            const header = document.createElement("div");
-            header.className = "group-header";
-            header.textContent = `Block ${block} — Group ${g + 1}`;
+            const title = document.createElement("div");
+            title.className = "group-card-title";
+            title.textContent = `${block}${g + 1}`;
 
             const addRow = document.createElement("div");
-            addRow.style.cssText = "display:flex; gap:5px; margin-top:4px;";
+            addRow.style.cssText = "display:flex; gap:6px; margin-top:4px;";
 
             const input = document.createElement("input");
             input.type = "text";
-            input.placeholder = `Add to ${block}${g + 1}...`;
-            input.style.cssText = "padding:6px 8px; font-size:0.82rem; margin-top:0;";
+            input.placeholder = `Add student to ${block}${g + 1}...`;
+            input.style.cssText = "margin-top:0; padding:8px 10px; font-size:0.88rem;";
 
             const addBtn = document.createElement("button");
             addBtn.type = "button";
@@ -381,7 +376,7 @@
             });
 
             if (!members.length) {
-                listEl.innerHTML = "<p style='color:#666; font-size:0.78rem; padding:6px;'>Empty group (drop here)</p>";
+                listEl.innerHTML = "<p style='color:#777; font-size:0.82rem; padding:6px;'>No members in group (drag or add above).</p>";
             } else {
                 members.forEach((name, i) => {
                     const item = document.createElement("div");
@@ -393,8 +388,8 @@
 
                     item.innerHTML = `
                         <span>${i + 1}. ${name}</span>
-                        <div style="display:flex; gap:2px;">
-                            <button class="btn-secondary" type="button" title="Move to Block ${otherBlock} Group ${g + 1}" onclick="transferMemberGroup('${block}', ${g}, ${i})">${block === 'X' ? '→Y' : '→X'}</button>
+                        <div style="display:flex; gap:3px;">
+                            <button class="btn-secondary" type="button" title="Move to ${otherBlock}${g + 1}" onclick="transferMemberGroup('${block}', ${g}, ${i})">${block === 'X' ? '➡️ Y' : '⬅️ X'}</button>
                             <button class="btn-secondary" type="button" onclick="moveMemberInGroup('${block}', ${g}, ${i}, -1)" ${i === 0 ? 'disabled style="opacity:0.3"' : ''}>▲</button>
                             <button class="btn-secondary" type="button" onclick="moveMemberInGroup('${block}', ${g}, ${i}, 1)" ${i === members.length - 1 ? 'disabled style="opacity:0.3"' : ''}>▼</button>
                             <button class="btn-secondary btn-danger" type="button" onclick="removeMemberFromGroup('${block}', ${g}, ${i})">✕</button>
@@ -418,8 +413,8 @@
                 });
             }
 
-            box.append(header, addRow, listEl);
-            container.appendChild(box);
+            groupCard.append(title, addRow, listEl);
+            container.appendChild(groupCard);
         }
     }
 
@@ -524,7 +519,6 @@
             });
         }
 
-        // Keep flat arrays in sync as well if anything reads them
         siteData.blockXMembers = siteData.blockXGroups.flat();
         siteData.blockYMembers = siteData.blockYGroups.flat();
     }
@@ -554,7 +548,7 @@
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    message: "Update 8 block groups & schedule via Admin Dashboard",
+                    message: "Update stacked block groups & schedule via Admin Dashboard",
                     content: encodedContent,
                     sha: sha
                 })
