@@ -38,7 +38,7 @@ body {
 /* Page Container */
 .page-container {
     width: 100%;
-    max-width: 1920px;
+    max-width: 1550px;
     margin: 0 auto;
     padding: 20px 15px 40px;
     box-sizing: border-box;
@@ -92,7 +92,7 @@ body {
 .xbox-banner {
     display: flex;
     align-items: center;
-    background-color: #b80d19;
+    background-color: #b80d19; /* Xbox Red */
     height: 50px;
     width: 50px;
     max-width: 96vw;
@@ -124,6 +124,7 @@ body {
     object-fit: contain;
 }
 
+/* Centered Text Box Container */
 .xbox-text-box {
     display: flex;
     flex-direction: column;
@@ -144,6 +145,7 @@ body {
     opacity: 1;
 }
 
+/* Line 1: Bold title (Middle Aligned) */
 .xbox-title {
     font-weight: 700;
     font-size: 1.05rem;
@@ -152,6 +154,7 @@ body {
     text-align: center;
 }
 
+/* Line 2: Regular detail (Middle Aligned) */
 .xbox-detail {
     font-weight: 400;
     font-size: 0.95rem;
@@ -162,36 +165,18 @@ body {
 }
 
 /* ===========================================================================
-   Main Layout Grid: 8 Block X Columns | Center Schedule | 8 Block Y Columns
+   Main Layout Grid
    =========================================================================== */
 .content-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1.15fr) minmax(0, 1.35fr);
-    gap: 16px;
+    grid-template-columns: 300px 1fr 300px; 
+    gap: 20px;
     align-items: stretch;
     width: 100%;
     max-width: 100%;
 }
 
-.groups-side-grid {
-    display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 8px;
-    align-items: stretch;
-}
-
-.group-column-card {
-    padding: 12px 6px;
-    border-radius: 14px;
-}
-
-.group-column-card h3 {
-    text-align: center;
-    font-size: 0.95rem;
-    font-weight: 700;
-    margin-bottom: 10px;
-}
-
+/* Shared Card Styling */
 .card {
     background: rgba(0, 0, 0, 0.88);
     border: 2px solid #ffffff;
@@ -204,12 +189,45 @@ body {
     box-sizing: border-box;
 }
 
+/* Student Members Columns Header */
+.members-card h3 {
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+/* Stacked Groups Inside Left & Right Columns */
+.stacked-groups-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.group-block {
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    padding-top: 10px;
+}
+
+.group-block:first-child {
+    border-top: none;
+    padding-top: 0;
+}
+
+.group-block-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ff4d4d;
+    margin-bottom: 6px;
+}
+
+/* Student Members List Formatting */
 .members-list {
     list-style: none; 
     counter-reset: member-counter; 
     padding-left: 0;
-    font-size: 0.76rem;
-    line-height: 1.4;
+    font-size: 0.92rem;
+    line-height: 1.5;
 }
 
 .members-list li {
@@ -218,14 +236,13 @@ body {
     align-items: baseline;
     font-weight: 400;
     margin-bottom: 2px;
-    word-break: break-word;
 }
 
 .members-list li::before {
     content: counter(member-counter) ".";
-    width: 18px;
+    width: 28px;
     text-align: right;
-    margin-right: 4px;
+    margin-right: 8px;
     font-weight: 400;
     flex-shrink: 0;
     color: #ffffff;
@@ -234,13 +251,14 @@ body {
 .members-list li.empty-group {
     counter-increment: none;
     color: #999999;
-    justify-content: center;
+    padding-left: 10px;
 }
 
 .members-list li.empty-group::before {
     content: none;
 }
 
+/* Schedule Card (Center) */
 .schedule-card {
     text-align: center;
     padding: 25px 20px;
@@ -250,6 +268,7 @@ body {
     margin-bottom: 20px;
 }
 
+/* Date in Roboto Mono */
 .date-mono {
     font-family: 'Roboto Mono', monospace;
     font-size: 2.5rem;
@@ -257,6 +276,7 @@ body {
     letter-spacing: -1px;
 }
 
+/* Day of Week in standard Roboto */
 .day-roboto {
     font-family: 'Roboto', sans-serif;
     font-size: 1.3rem;
@@ -264,6 +284,7 @@ body {
     margin-top: 4px;
 }
 
+/* Schedule Grid Inside Center Card (3 Columns) */
 .schedule-grid {
     display: grid;
     grid-template-columns: 1fr 60px 1fr;
@@ -299,9 +320,9 @@ body {
     margin-top: 3px;
 }
 
-/* Authentic 7-Segment Digital Clock Font */
+/* 24-Hour Live Clock (DSEG7 / Digital-7) */
 .time-mono {
-    font-family: 'Digital-7', monospace !important;
+    font-family: 'Digital-7', 'DSEG7', monospace !important;
     font-size: 5.5rem;
     color: #ff1a1a;
     margin-top: 25px;
@@ -312,6 +333,7 @@ body {
         0 0 35px rgba(255, 26, 26, 0.5);
 }
 
+/* No School Banner */
 .no-school-banner {
     padding: 20px 10px;
 }
@@ -331,17 +353,11 @@ body {
    Responsive Media Queries (Tablets & Mobile Phones)
    =========================================================================== */
 
-@media (max-width: 1450px) {
+@media (max-width: 1200px) {
     .content-grid {
         grid-template-columns: 1fr;
     }
-
-    .groups-side-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 1200px) {
+    
     .glow-title {
         font-size: 3rem;
     }
@@ -354,10 +370,6 @@ body {
 @media (max-width: 768px) {
     .page-container {
         padding: 12px 10px 30px;
-    }
-
-    .groups-side-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .main-header {
@@ -455,6 +467,6 @@ body {
     }
 
     .members-list {
-        font-size: 0.8rem;
+        font-size: 0.85rem;
     }
 }
