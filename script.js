@@ -59,26 +59,9 @@ function syncHorizontalGroupAlignment() {
 }
 
 function renderGroupColumns(blockXGroups, blockYGroups) {
-    const mainGrid = document.getElementById("scheduleMainGrid");
-    const scheduleCard = document.querySelector(".schedule-card");
-    if (!mainGrid || !scheduleCard) return;
-
-    let leftStack = document.getElementById("blockXSideStack");
-    let rightStack = document.getElementById("blockYSideStack");
-
-    if (!leftStack) {
-        leftStack = document.createElement("div");
-        leftStack.id = "blockXSideStack";
-        leftStack.className = "groups-side-stack";
-        mainGrid.prepend(leftStack);
-    }
-
-    if (!rightStack) {
-        rightStack = document.createElement("div");
-        rightStack.id = "blockYSideStack";
-        rightStack.className = "groups-side-stack";
-        scheduleCard.after(rightStack);
-    }
+    const leftStack = document.getElementById("blockXSideStack");
+    const rightStack = document.getElementById("blockYSideStack");
+    if (!leftStack || !rightStack) return;
 
     let leftHtml = "";
     let rightHtml = "";
