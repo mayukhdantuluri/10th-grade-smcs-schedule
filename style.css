@@ -170,24 +170,22 @@ body {
 }
 
 /* ===========================================================================
-   Main Layout Grid
+   Main Layout Grid: Independent columns with even spacing + synced row tops
    =========================================================================== */
 .content-grid {
     display: grid;
     grid-template-columns: 300px 1fr 300px;
     gap: 20px;
-    align-items: stretch;
+    align-items: start;
     width: 100%;
     max-width: 100%;
 }
 
-.group-slot {
+.groups-side-stack {
     display: flex;
+    flex-direction: column;
+    gap: 18px;
     width: 100%;
-}
-
-.group-spacer {
-    display: block;
 }
 
 /* Shared Card Styling */
@@ -201,10 +199,6 @@ body {
     opacity: 0.85;
     max-width: 100%;
     box-sizing: border-box;
-}
-
-.group-box-card {
-    height: 100%;
 }
 
 .group-box-card h4 {
@@ -253,7 +247,6 @@ body {
 .schedule-card {
     text-align: center;
     padding: 25px 20px;
-    height: 100%;
 }
 
 .date-header {
@@ -315,7 +308,7 @@ body {
     font-size: 5rem;
     font-weight: bold;
     color: #ffffff;
-    margin-top: 45px;
+    margin-top: 25px;
     letter-spacing: 6px;
     text-shadow: 
         0 0 10px rgba(255, 26, 26, 0.9),
@@ -345,6 +338,10 @@ body {
 @media (max-width: 1200px) {
     .content-grid {
         grid-template-columns: 1fr;
+    }
+
+    .schedule-card {
+        order: -1;
     }
     
     .glow-title {
@@ -440,22 +437,4 @@ body {
     }
 
     .col-header {
-        font-size: 0.88rem;
-    }
-
-    .period-num {
-        font-size: 1.15rem;
-    }
-
-    .class-title {
-        font-size: 0.78rem;
-    }
-
-    .class-room {
-        font-size: 0.68rem;
-    }
-
-    .members-list {
-        font-size: 0.85rem;
-    }
-}
+        font-size: 0.88
