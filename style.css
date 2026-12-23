@@ -174,35 +174,23 @@ body {
    =========================================================================== */
 .content-grid {
     display: grid;
-    grid-template-columns: 300px 1fr 300px; 
+    grid-template-columns: 300px 1fr 300px;
     gap: 20px;
-    align-items: start;
+    align-items: stretch;
     width: 100%;
     max-width: 100%;
 }
 
-.groups-column-wrapper {
+.group-slot {
     display: flex;
-    flex-direction: column;
-    gap: 12px;
     width: 100%;
 }
 
-.side-column-heading {
-    text-align: center;
-    font-size: 1.3rem;
-    font-weight: 700;
-    margin-bottom: 4px;
-    text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
+.group-spacer {
+    display: block;
 }
 
-.stacked-group-boxes {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-/* Shared Card Styling (Individual Group Box & Schedule Card) */
+/* Shared Card Styling */
 .card {
     background: rgba(0, 0, 0, 0.88);
     border: 2px solid #ffffff;
@@ -213,6 +201,10 @@ body {
     opacity: 0.85;
     max-width: 100%;
     box-sizing: border-box;
+}
+
+.group-box-card {
+    height: 100%;
 }
 
 .group-box-card h4 {
@@ -261,6 +253,7 @@ body {
 .schedule-card {
     text-align: center;
     padding: 25px 20px;
+    height: 100%;
 }
 
 .date-header {
@@ -269,14 +262,14 @@ body {
 
 .date-mono {
     font-family: 'DSEG7', monospace !important;
-    font-size: 2.5rem;
+    font-size: 2rem;
     font-weight: 700;
     letter-spacing: -1px;
 }
 
 .day-roboto {
     font-family: 'Roboto', sans-serif;
-    font-size: 1.3rem;
+    font-size: 1.5rem;
     color: #cccccc;
     margin-top: 4px;
 }
@@ -322,7 +315,7 @@ body {
     font-size: 5rem;
     font-weight: bold;
     color: #ffffff;
-    margin-top: 40px;
+    margin-top: 45px;
     letter-spacing: 6px;
     text-shadow: 
         0 0 10px rgba(255, 26, 26, 0.9),
