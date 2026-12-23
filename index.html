@@ -11,7 +11,6 @@
     <!-- Google Fonts: Roboto & Roboto Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://jsdelivr.net">
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
     
     <!-- External CSS -->
@@ -21,7 +20,7 @@
 
     <!-- Background Video Layer -->
     <video autoplay loop muted playsinline class="bg-video">
-        <source src="homepage-background-special.mp4" type="video/mp4">
+        <source src="homepage-background.mp4" type="video/mp4">
     </video>
 
     <!-- Main Container -->
@@ -45,42 +44,12 @@
             </div>
         </div>
 
-        <!-- Content Grid -->
+        <!-- Content Grid: 8 Block X Group Columns | Center Schedule | 8 Block Y Group Columns -->
         <main class="content-grid">
 
-            <!-- Block X Member List -->
-            <section class="card members-card">
-                <h3>Block X Members</h3>
-                <ol class="members-list">
-                    <li>Calvin Aquino</li>
-                    <li>Vedant Arrola</li>
-                    <li>Ness Bentil</li>
-                    <li>Lin Heng Chen</li>
-                    <li>Mayukh Dantuluri</li>
-                    <li>Shruti Deshpande</li>
-                    <li>Arjun Devaguptapu</li>
-                    <li>Lucas Galescu</li>
-                    <li>Rian Ganesh</li>
-                    <li>Ray He</li>
-                    <li>Shawn Hettiarachchi</li>
-                    <li>Patrick Hyland</li>
-                    <li>Soaren Leff</li>
-                    <li>Zuhair Lova</li>
-                    <li>Rowel Mondal</li>
-                    <li>Jaden Mosley</li>
-                    <li>Dez Murdock</li>
-                    <li>Mahadevan Nair</li>
-                    <li>Kidus Peter</li>
-                    <li>Divya Prabhu</li>
-                    <li>Jiya Rao</li>
-                    <li>Srilaasya Samineni</li>
-                    <li>Sandeep Thimmasamudram</li>
-                    <li>Aneesh Thota</li>
-                    <li>Hoda Timaji</li>
-                    <li>Maithili Uniyal</li>
-                    <li>Kaya Vallejos Duarte</li>
-                    <li>Caleb Yo</li>
-                </ol>
+            <!-- LEFT: 8 Block X Group Columns -->
+            <section id="blockXGroupsContainer" class="groups-side-grid" aria-label="Block X Groups">
+                <!-- Populated dynamically by script.js -->
             </section>
 
             <!-- CENTER COLUMN: Date, Daily Schedule & Live Clock -->
@@ -132,7 +101,7 @@
                         
                         <!-- Period 3 -->
                         <div class="class-cell">
-                            <span class="class-title">Algorithms & Data Structures</span>
+                            <span class="class-title">Algorithms &amp; Data Structures</span>
                             <span class="class-room">1702 Hallisey</span>
                         </div>
                         <div class="period-num">3</div>
@@ -148,7 +117,7 @@
                         </div>
                         <div class="period-num">4</div>
                         <div class="class-cell">
-                            <span class="class-title">Algorithms & Data Structures</span>
+                            <span class="class-title">Algorithms &amp; Data Structures</span>
                             <span class="class-room">1702 Hallisey</span>
                         </div>
                     </div>
@@ -160,46 +129,15 @@
 
             </section>
 
-            <!-- Block Y Member List -->
-            <section class="card members-card">
-                <h3>Block Y Members</h3>
-                <ol class="members-list">
-                    <li>Sanjana Amara</li>
-                    <li>Chandana Aradhya</li>
-                    <li>Eliel Arellano</li>
-                    <li>Miriam Baron</li>
-                    <li>Cynthia Biruk</li>
-                    <li>Justin Cheung</li>
-                    <li>Aaruj Datar</li>
-                    <li>William Ding</li>
-                    <li>Austin Egodahewage</li>
-                    <li>Sachin Gupte</li>
-                    <li>Ryan Highfill</li>
-                    <li>Edward Hou</li>
-                    <li>Charan Kamana</li>
-                    <li>Aarna Khanna</li>
-                    <li>Summit Lu</li>
-                    <li>Brindha Mahadevan</li>
-                    <li>Sifali Maskey</li>
-                    <li>Ananya Mulukutla</li>
-                    <li>Pranay Panakal</li>
-                    <li>Shrika Pilli</li>
-                    <li>Yeona Plotkin</li>
-                    <li>Anika Rajeev</li>
-                    <li>Emma Shi</li>
-                    <li>Keershika Suji Sudhakar Jeyasri</li>
-                    <li>Riti Thakkar</li>
-                    <li>Caden Wang</li>
-                    <li>Chrystina Wang</li>
-                    <li>Arin Yeo</li>
-                    <li>Jingwei Zhao</li>
-                </ol>
+            <!-- RIGHT: 8 Block Y Group Columns -->
+            <section id="blockYGroupsContainer" class="groups-side-grid" aria-label="Block Y Groups">
+                <!-- Populated dynamically by script.js -->
             </section>
 
         </main>
     </div>
 
     <!-- External JavaScript -->
-    <script src="script.js?v=9.0"></script>
+    <script src="script.js?v=10.0"></script>
 </body>
 </html>
