@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PHS SMCS 2029 - Admin Dashboard</title>
+    <title>Poolesville SMCS 2029 - Admin Dashboard</title>
     <link rel="icon" type="image/png" href="admin-favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background-color: #000; color: #fff; font-family: 'Roboto', sans-serif; padding: 30px 15px; max-width: 1100px; margin: 0 auto; }
+        body { background-color: #000; color: #fff; font-family: 'Roboto', sans-serif; padding: 30px 15px; max-width: 1360px; margin: 0 auto; }
         h1 { text-align: center; font-size: 2.8rem; font-weight: 900; color: #fff; text-shadow: 0 0 10px #ff1a1a, 0 0 20px #ff0000; margin-bottom: 25px; }
         h3 { color: #ff3333; margin-bottom: 15px; font-size: 1.3rem; }
         .card { background: rgba(20, 20, 20, 0.95); border: 2px solid #ffffff; border-radius: 16px; padding: 25px; margin-bottom: 25px; box-shadow: 0 8px 32px rgba(0,0,0,0.8); }
@@ -27,19 +27,25 @@
         .schedule-row { background: rgba(0,0,0,0.6); border: 1px solid #444; padding: 15px; border-radius: 10px; margin-bottom: 15px; }
         .schedule-row h4 { color: #fff; margin-bottom: 10px; font-size: 1.1rem; border-bottom: 1px solid #333; padding-bottom: 5px; }
 
-        .roster-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
-        .roster-column { background: rgba(0,0,0,0.5); border: 1px solid #333; padding: 15px; border-radius: 10px; }
-        .roster-list { max-height: 380px; overflow-y: auto; margin-top: 10px; border: 1px solid #333; border-radius: 6px; padding: 8px; background: #050505; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
-        .roster-list.drag-over-list { border-color: #ff1a1a; box-shadow: inset 0 0 12px rgba(255, 26, 26, 0.35); }
-        .roster-item { display: flex; align-items: center; justify-content: space-between; background: #151515; padding: 6px 10px; margin-bottom: 6px; border-radius: 6px; border: 1px solid #2a2a2a; cursor: grab; user-select: none; }
+        .blocks-master-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+        .block-section { background: rgba(0,0,0,0.45); border: 1px solid #3a3a3a; border-radius: 12px; padding: 14px; }
+        .block-section-title { font-size: 1.1rem; font-weight: 700; color: #ff6666; margin-bottom: 12px; text-align: center; }
+
+        .groups-8-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .group-box { background: rgba(0,0,0,0.6); border: 1px solid #333; padding: 10px; border-radius: 8px; }
+        .group-header { font-size: 0.9rem; font-weight: 700; color: #ffb3b3; margin-bottom: 6px; }
+        .roster-list { min-height: 90px; max-height: 220px; overflow-y: auto; margin-top: 8px; border: 1px solid #333; border-radius: 6px; padding: 6px; background: #050505; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+        .roster-list.drag-over-list { border-color: #ff1a1a; box-shadow: inset 0 0 10px rgba(255, 26, 26, 0.35); }
+        .roster-item { display: flex; align-items: center; justify-content: space-between; background: #151515; padding: 5px 8px; margin-bottom: 5px; border-radius: 6px; border: 1px solid #2a2a2a; cursor: grab; user-select: none; }
+        .roster-item:last-child { margin-bottom: 0; }
         .roster-item:active { cursor: grabbing; }
         .roster-item.dragging { opacity: 0.4; border-style: dashed; }
         .roster-item.drag-over-top { border-top: 3px solid #ff1a1a; }
-        .roster-item span { font-size: 0.88rem; flex: 1; margin-right: 6px; word-break: break-word; }
+        .roster-item span { font-size: 0.82rem; flex: 1; margin-right: 4px; word-break: break-word; }
 
         .btn { background: #b80d19; color: #fff; border: none; padding: 14px 24px; font-size: 1.1rem; font-weight: 700; border-radius: 10px; cursor: pointer; width: 100%; box-shadow: 0 4px 18px rgba(184,13,25,0.7); transition: background 0.2s; }
         .btn:hover { background: #d91422; }
-        .btn-secondary { background: #333; padding: 6px 10px; font-size: 0.8rem; border-radius: 6px; cursor: pointer; color: #fff; border: 1px solid #555; }
+        .btn-secondary { background: #333; padding: 4px 7px; font-size: 0.75rem; border-radius: 5px; cursor: pointer; color: #fff; border: 1px solid #555; }
         .btn-secondary:hover { background: #444; }
         .btn-danger { background: #8b0000; border: none; color: #fff; }
         .btn-danger:hover { background: #a80000; }
@@ -47,7 +53,8 @@
         .announcement-box { background: rgba(0,0,0,0.5); border: 1px solid #333; padding: 15px; border-radius: 10px; margin-bottom: 15px; }
         .ann-actions { display: flex; gap: 8px; margin-top: 12px; }
         #status { text-align: center; font-weight: bold; margin-top: 15px; font-size: 1.1rem; }
-        @media(max-width: 850px) { .roster-grid, .schedule-grid-admin, .holiday-box { grid-template-columns: 1fr; } }
+        @media(max-width: 1050px) { .blocks-master-grid { grid-template-columns: 1fr; } }
+        @media(max-width: 850px) { .groups-8-grid, .schedule-grid-admin, .holiday-box { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -84,23 +91,15 @@
     </div>
 
     <div class="card">
-        <h3>Student Rosters (Reorder, Delete, or Move Blocks)</h3>
-        <div class="roster-grid">
-            <div class="roster-column">
-                <label>Block X Members:</label>
-                <div style="display:flex; gap:6px; margin-top:8px;">
-                    <input type="text" id="newBlockX" placeholder="Add student name...">
-                    <button class="btn btn-secondary" type="button" onclick="addMember('X')">Add</button>
-                </div>
-                <div id="rosterXList" class="roster-list" data-block="X"></div>
+        <h3>Student Rosters — 8 Block X Groups &amp; 8 Block Y Groups (Drag to Reorder or Move Between Groups/Blocks)</h3>
+        <div class="blocks-master-grid">
+            <div class="block-section">
+                <div class="block-section-title">Block X (8 Groups)</div>
+                <div id="blockXGroupsGrid" class="groups-8-grid"></div>
             </div>
-            <div class="roster-column">
-                <label>Block Y Members:</label>
-                <div style="display:flex; gap:6px; margin-top:8px;">
-                    <input type="text" id="newBlockY" placeholder="Add student name...">
-                    <button class="btn btn-secondary" type="button" onclick="addMember('Y')">Add</button>
-                </div>
-                <div id="rosterYList" class="roster-list" data-block="Y"></div>
+            <div class="block-section">
+                <div class="block-section-title">Block Y (8 Groups)</div>
+                <div id="blockYGroupsGrid" class="groups-8-grid"></div>
             </div>
         </div>
     </div>
@@ -111,31 +110,71 @@
 <script>
     const REPO = "mayukhdantuluri/10th-grade-smcs-schedule";
     const FILE_PATH = "data.json";
+    const GROUP_COUNT = 8;
 
-    let siteData = { forceNoSchool: false, noSchoolDates: [], announcements: [], schedule: [], blockXMembers: [], blockYMembers: [] };
-    let draggedMember = null; // { block: 'X' | 'Y', index: number }
+    let siteData = {
+        forceNoSchool: false,
+        noSchoolDates: [],
+        announcements: [],
+        schedule: [],
+        blockXGroups: Array.from({ length: GROUP_COUNT }, () => []),
+        blockYGroups: Array.from({ length: GROUP_COUNT }, () => [])
+    };
+
+    let draggedMember = null; // { block: 'X' | 'Y', groupIndex: number, memberIndex: number }
+
+    function createEmptyGroups() {
+        return Array.from({ length: GROUP_COUNT }, () => []);
+    }
+
+    function normalizeGroups(groups, legacyFlatList) {
+        const result = createEmptyGroups();
+        if (Array.isArray(groups) && groups.length > 0) {
+            for (let g = 0; g < GROUP_COUNT; g++) {
+                result[g] = Array.isArray(groups[g]) ? [...groups[g]] : [];
+            }
+            return result;
+        }
+        if (Array.isArray(legacyFlatList) && legacyFlatList.length > 0) {
+            legacyFlatList.forEach((student, idx) => {
+                result[idx % GROUP_COUNT].push(student);
+            });
+        }
+        return result;
+    }
+
+    function ensureGroupsInitialized() {
+        siteData.blockXGroups = normalizeGroups(siteData.blockXGroups, siteData.blockXMembers);
+        siteData.blockYGroups = normalizeGroups(siteData.blockYGroups, siteData.blockYMembers);
+    }
+
+    function getGroupArray(block, groupIndex) {
+        ensureGroupsInitialized();
+        return block === 'X' ? siteData.blockXGroups[groupIndex] : siteData.blockYGroups[groupIndex];
+    }
 
     const tokenInput = document.getElementById("patToken");
-    if(localStorage.getItem("gh_token")) {
+    if (localStorage.getItem("gh_token")) {
         tokenInput.value = localStorage.getItem("gh_token");
         loadData();
     }
 
     tokenInput.addEventListener("input", () => {
         localStorage.setItem("gh_token", tokenInput.value.trim());
-        if(tokenInput.value.trim().length > 10) loadData();
+        if (tokenInput.value.trim().length > 10) loadData();
     });
 
     async function loadData() {
         let token = tokenInput.value.trim();
-        if(!token) return;
+        if (!token) return;
         try {
             let res = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE_PATH}`, {
                 headers: { "Authorization": `token ${token}` }
             });
-            if(!res.ok) throw new Error("Failed to load data. Check again to see if your token is valid.");
+            if (!res.ok) throw new Error("Failed to load data. Check again to see if your token is valid.");
             let json = await res.json();
             siteData = JSON.parse(decodeURIComponent(escape(atob(json.content))));
+            ensureGroupsInitialized();
             renderUI();
         } catch (e) {
             document.getElementById("status").style.color = "#ff3333";
@@ -144,6 +183,8 @@
     }
 
     function renderUI() {
+        ensureGroupsInitialized();
+
         // 0. Render Force No School Toggle
         document.getElementById("forceNoSchoolToggle").checked = !!siteData.forceNoSchool;
 
@@ -176,6 +217,7 @@
                 <div class="announcement-box" data-index="${i}">
                     <label>Announcement Category / Class:</label>
                     <select class="ann-title">
+                        <option value="General SMCS 2029 News" ${t === "General SMCS 2029 News" ? "selected" : ""}>General SMCS 2029 News</option>
                         <option value="SMCS 2029 News" ${t === "SMCS 2029 News" ? "selected" : ""}>SMCS 2029 News</option>
                         <option value="Adv. Science 4: Biology" ${t === "Adv. Science 4: Biology" ? "selected" : ""}>Adv. Science 4: Biology</option>
                         <option value="Adv. Science 3: ESS" ${t === "Adv. Science 3: ESS" ? "selected" : ""}>Adv. Science 3: ESS</option>
@@ -219,14 +261,14 @@
         });
         document.getElementById("scheduleContainer").innerHTML = schedHTML;
 
-        // 3. Render Roster Lists
-        renderRosterList('X');
-        renderRosterList('Y');
+        // 3. Render 8 Block X Groups & 8 Block Y Groups
+        renderBlockGroups('X', 'blockXGroupsGrid');
+        renderBlockGroups('Y', 'blockYGroupsGrid');
     }
 
     function addHoliday() {
         gatherDOMData();
-        if(!siteData.noSchoolDates) siteData.noSchoolDates = [];
+        if (!siteData.noSchoolDates) siteData.noSchoolDates = [];
         siteData.noSchoolDates.push({ date: "2026-10-16", reason: "Holiday - No School Today!" });
         renderUI();
     }
@@ -242,20 +284,17 @@
         document.querySelectorAll(".roster-list.drag-over-list").forEach(el => el.classList.remove("drag-over-list"));
     }
 
-    function moveMemberToPosition(fromBlock, fromIndex, toBlock, rawInsertIndex) {
+    function moveMemberToPosition(fromBlock, fromGroup, fromIndex, toBlock, toGroup, rawInsertIndex) {
         gatherDOMData();
-        if (!siteData.blockXMembers) siteData.blockXMembers = [];
-        if (!siteData.blockYMembers) siteData.blockYMembers = [];
-
-        let sourceArr = fromBlock === 'X' ? siteData.blockXMembers : siteData.blockYMembers;
-        let targetArr = toBlock === 'X' ? siteData.blockXMembers : siteData.blockYMembers;
-        if (fromIndex < 0 || fromIndex >= sourceArr.length) return;
+        let sourceArr = getGroupArray(fromBlock, fromGroup);
+        let targetArr = getGroupArray(toBlock, toGroup);
+        if (!sourceArr || !targetArr || fromIndex < 0 || fromIndex >= sourceArr.length) return;
 
         let [studentName] = sourceArr.splice(fromIndex, 1);
         if (!studentName) return;
 
         let insertAt = typeof rawInsertIndex === "number" ? rawInsertIndex : targetArr.length;
-        if (fromBlock === toBlock && fromIndex < insertAt) {
+        if (fromBlock === toBlock && fromGroup === toGroup && fromIndex < insertAt) {
             insertAt -= 1;
         }
         insertAt = Math.max(0, Math.min(insertAt, targetArr.length));
@@ -264,64 +303,50 @@
         renderUI();
     }
 
-    function renderRosterList(block) {
-        let listId = block === 'X' ? 'rosterXList' : 'rosterYList';
-        let listEl = document.getElementById(listId);
-        let members = (block === 'X' ? siteData.blockXMembers : siteData.blockYMembers) || [];
+    function renderBlockGroups(block, containerId) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = "";
 
-        if (!members.length) {
-            listEl.innerHTML = "<p style='color:#777; font-size:0.85rem; padding:8px;'>No members added.</p>";
-            return;
-        }
+        for (let g = 0; g < GROUP_COUNT; g++) {
+            const members = getGroupArray(block, g);
+            const otherBlock = block === 'X' ? 'Y' : 'X';
 
-        listEl.innerHTML = "";
-        members.forEach((name, i) => {
-            let transferBtn = block === 'X'
-                ? `<button class="btn-secondary" type="button" title="Move to Block Y" onclick="transferMember('X', ${i})">➡️ Y</button>`
-                : `<button class="btn-secondary" type="button" title="Move to Block X" onclick="transferMember('Y', ${i})">⬅️ X</button>`;
+            const box = document.createElement("div");
+            box.className = "group-box";
 
-            let item = document.createElement("div");
-            item.className = "roster-item";
-            item.draggable = true;
-            item.dataset.block = block;
-            item.dataset.index = String(i);
+            const header = document.createElement("div");
+            header.className = "group-header";
+            header.textContent = `Block ${block} — Group ${g + 1}`;
 
-            item.innerHTML = `
-                <span>${i+1}. ${name}</span>
-                <div style="display:flex; gap:3px;">
-                    ${transferBtn}
-                    <button class="btn-secondary" type="button" onclick="moveMember('${block}', ${i}, -1)" ${i === 0 ? 'disabled style="opacity:0.3"' : ''}>▲</button>
-                    <button class="btn-secondary" type="button" onclick="moveMember('${block}', ${i}, 1)" ${i === members.length - 1 ? 'disabled style="opacity:0.3"' : ''}>▼</button>
-                    <button class="btn-secondary btn-danger" type="button" onclick="removeMember('${block}', ${i})">✕</button>
-                </div>
-            `;
+            const addRow = document.createElement("div");
+            addRow.style.cssText = "display:flex; gap:5px; margin-top:4px;";
 
-            item.addEventListener("dragstart", (e) => {
-                draggedMember = { block, index: i };
-                item.classList.add("dragging");
-                e.dataTransfer.effectAllowed = "move";
-                e.dataTransfer.setData("text/plain", name);
+            const input = document.createElement("input");
+            input.type = "text";
+            input.placeholder = `Add to ${block}${g + 1}...`;
+            input.style.cssText = "padding:6px 8px; font-size:0.82rem; margin-top:0;";
+
+            const addBtn = document.createElement("button");
+            addBtn.type = "button";
+            addBtn.className = "btn-secondary";
+            addBtn.textContent = "Add";
+            addBtn.onclick = () => addMemberToGroup(block, g, input);
+
+            input.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") addMemberToGroup(block, g, input);
             });
 
-            item.addEventListener("dragend", () => {
-                item.classList.remove("dragging");
-                draggedMember = null;
-                clearDragHighlights();
-            });
+            addRow.append(input, addBtn);
 
-            listEl.appendChild(item);
-        });
-    }
-
-    function initRosterDragAndDrop() {
-        ["rosterXList", "rosterYList"].forEach(listId => {
-            let listEl = document.getElementById(listId);
-            let targetBlock = listEl.dataset.block;
+            const listEl = document.createElement("div");
+            listEl.className = "roster-list";
+            listEl.dataset.block = block;
+            listEl.dataset.group = String(g);
 
             listEl.addEventListener("dragover", (e) => {
                 e.preventDefault();
                 listEl.classList.add("drag-over-list");
-                let row = e.target.closest(".roster-item");
+                const row = e.target.closest(".roster-item");
                 listEl.querySelectorAll(".roster-item.drag-over-top").forEach(el => {
                     if (el !== row) el.classList.remove("drag-over-top");
                 });
@@ -337,65 +362,104 @@
 
             listEl.addEventListener("drop", (e) => {
                 e.preventDefault();
-                let row = e.target.closest(".roster-item");
-                let arr = targetBlock === 'X' ? (siteData.blockXMembers || []) : (siteData.blockYMembers || []);
-                let insertIndex = row ? Number(row.dataset.index) : arr.length;
+                const row = e.target.closest(".roster-item");
+                const arr = getGroupArray(block, g);
+                const insertIndex = row ? Number(row.dataset.index) : arr.length;
 
                 if (draggedMember) {
-                    moveMemberToPosition(draggedMember.block, draggedMember.index, targetBlock, insertIndex);
+                    moveMemberToPosition(
+                        draggedMember.block,
+                        draggedMember.groupIndex,
+                        draggedMember.memberIndex,
+                        block,
+                        g,
+                        insertIndex
+                    );
                 }
                 draggedMember = null;
                 clearDragHighlights();
             });
-        });
-    }
 
-    initRosterDragAndDrop();
+            if (!members.length) {
+                listEl.innerHTML = "<p style='color:#666; font-size:0.78rem; padding:6px;'>Empty group (drop here)</p>";
+            } else {
+                members.forEach((name, i) => {
+                    const item = document.createElement("div");
+                    item.className = "roster-item";
+                    item.draggable = true;
+                    item.dataset.block = block;
+                    item.dataset.group = String(g);
+                    item.dataset.index = String(i);
 
-    function transferMember(fromBlock, index) {
-        gatherDOMData();
-        let sourceArr = fromBlock === 'X' ? siteData.blockXMembers : siteData.blockYMembers;
-        let targetArr = fromBlock === 'X' ? siteData.blockYMembers : siteData.blockXMembers;
+                    item.innerHTML = `
+                        <span>${i + 1}. ${name}</span>
+                        <div style="display:flex; gap:2px;">
+                            <button class="btn-secondary" type="button" title="Move to Block ${otherBlock} Group ${g + 1}" onclick="transferMemberGroup('${block}', ${g}, ${i})">${block === 'X' ? '→Y' : '→X'}</button>
+                            <button class="btn-secondary" type="button" onclick="moveMemberInGroup('${block}', ${g}, ${i}, -1)" ${i === 0 ? 'disabled style="opacity:0.3"' : ''}>▲</button>
+                            <button class="btn-secondary" type="button" onclick="moveMemberInGroup('${block}', ${g}, ${i}, 1)" ${i === members.length - 1 ? 'disabled style="opacity:0.3"' : ''}>▼</button>
+                            <button class="btn-secondary btn-danger" type="button" onclick="removeMemberFromGroup('${block}', ${g}, ${i})">✕</button>
+                        </div>
+                    `;
 
-        let [studentName] = sourceArr.splice(index, 1);
-        if (studentName) {
-            targetArr.push(studentName);
+                    item.addEventListener("dragstart", (e) => {
+                        draggedMember = { block, groupIndex: g, memberIndex: i };
+                        item.classList.add("dragging");
+                        e.dataTransfer.effectAllowed = "move";
+                        e.dataTransfer.setData("text/plain", name);
+                    });
+
+                    item.addEventListener("dragend", () => {
+                        item.classList.remove("dragging");
+                        draggedMember = null;
+                        clearDragHighlights();
+                    });
+
+                    listEl.appendChild(item);
+                });
+            }
+
+            box.append(header, addRow, listEl);
+            container.appendChild(box);
         }
+    }
+
+    function addMemberToGroup(block, groupIndex, inputEl) {
+        gatherDOMData();
+        const val = inputEl.value.trim();
+        if (!val) return;
+        getGroupArray(block, groupIndex).push(val);
+        inputEl.value = "";
         renderUI();
     }
 
-    function addMember(block) {
+    function transferMemberGroup(fromBlock, groupIndex, memberIndex) {
         gatherDOMData();
-        let inputId = block === 'X' ? 'newBlockX' : 'newBlockY';
-        let val = document.getElementById(inputId).value.trim();
-        if(!val) return;
-        if(block === 'X') siteData.blockXMembers.push(val);
-        else siteData.blockYMembers.push(val);
-        document.getElementById(inputId).value = "";
+        const targetBlock = fromBlock === 'X' ? 'Y' : 'X';
+        const sourceArr = getGroupArray(fromBlock, groupIndex);
+        const targetArr = getGroupArray(targetBlock, groupIndex);
+        const [studentName] = sourceArr.splice(memberIndex, 1);
+        if (studentName) targetArr.push(studentName);
         renderUI();
     }
 
-    function removeMember(block, index) {
+    function moveMemberInGroup(block, groupIndex, memberIndex, direction) {
         gatherDOMData();
-        if(block === 'X') siteData.blockXMembers.splice(index, 1);
-        else siteData.blockYMembers.splice(index, 1);
+        const arr = getGroupArray(block, groupIndex);
+        const targetIndex = memberIndex + direction;
+        if (targetIndex < 0 || targetIndex >= arr.length) return;
+        [arr[memberIndex], arr[targetIndex]] = [arr[targetIndex], arr[memberIndex]];
         renderUI();
     }
 
-    function moveMember(block, index, direction) {
+    function removeMemberFromGroup(block, groupIndex, memberIndex) {
         gatherDOMData();
-        let arr = block === 'X' ? siteData.blockXMembers : siteData.blockYMembers;
-        let targetIndex = index + direction;
-        if(targetIndex < 0 || targetIndex >= arr.length) return;
-        let temp = arr[index];
-        arr[index] = arr[targetIndex];
-        arr[targetIndex] = temp;
+        getGroupArray(block, groupIndex).splice(memberIndex, 1);
         renderUI();
     }
 
     function addAnnouncement() {
         gatherDOMData();
-        if(!siteData.announcements) siteData.announcements = [];
+        if (!siteData.announcements) siteData.announcements = [];
         siteData.announcements.push({
             title: "General SMCS 2029 News",
             detail: "Type your message here...",
@@ -413,7 +477,7 @@
     function moveAnnouncement(index, direction) {
         gatherDOMData();
         let targetIndex = index + direction;
-        if(targetIndex < 0 || targetIndex >= siteData.announcements.length) return;
+        if (targetIndex < 0 || targetIndex >= siteData.announcements.length) return;
         let temp = siteData.announcements[index];
         siteData.announcements[index] = siteData.announcements[targetIndex];
         siteData.announcements[targetIndex] = temp;
@@ -421,6 +485,8 @@
     }
 
     function gatherDOMData() {
+        ensureGroupsInitialized();
+
         // Force No School Toggle & Holidays
         siteData.forceNoSchool = document.getElementById("forceNoSchoolToggle").checked;
 
@@ -445,18 +511,22 @@
         });
 
         // Schedule
-        if(siteData.schedule) {
+        if (siteData.schedule) {
             siteData.schedule.forEach((s, i) => {
                 let xt = document.querySelector(`.sch-x-title[data-index="${i}"]`);
                 let xr = document.querySelector(`.sch-x-room[data-index="${i}"]`);
                 let yt = document.querySelector(`.sch-y-title[data-index="${i}"]`);
                 let yr = document.querySelector(`.sch-y-room[data-index="${i}"]`);
-                if(xt) s.blockXTitle = xt.value;
-                if(xr) s.blockXRoom = xr.value;
-                if(yt) s.blockYTitle = yt.value;
-                if(yr) s.blockYRoom = yr.value;
+                if (xt) s.blockXTitle = xt.value;
+                if (xr) s.blockXRoom = xr.value;
+                if (yt) s.blockYTitle = yt.value;
+                if (yr) s.blockYRoom = yr.value;
             });
         }
+
+        // Keep flat arrays in sync as well if anything reads them
+        siteData.blockXMembers = siteData.blockXGroups.flat();
+        siteData.blockYMembers = siteData.blockYGroups.flat();
     }
 
     async function saveChanges() {
@@ -484,13 +554,13 @@
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    message: "Update holidays & schedule via Admin Dashboard",
+                    message: "Update 8 block groups & schedule via Admin Dashboard",
                     content: encodedContent,
                     sha: sha
                 })
             });
 
-            if(putRes.ok) {
+            if (putRes.ok) {
                 status.style.color = "#00ff66";
                 status.textContent = "Changes successfully saved. Wait for around a minute for the main website to update.";
             } else {
