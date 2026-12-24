@@ -50,82 +50,128 @@
             <!-- LEFT COLUMN: Group X1 - X8 Boxes -->
             <div id="blockXSideStack" class="groups-side-stack"></div>
 
-            <!-- CENTER COLUMN: Date, Daily Schedule & Live Clock -->
-            <section class="card schedule-card">
-                
-                <!-- Auto-updating Date Header -->
-                <div class="date-header">
-                    <!-- Date in Roboto Mono -->
-                    <div id="dateDisplay" class="date-mono">yyyy-mm-dd</div>
-                    <!-- Day of week in Roboto -->
-                    <div id="dayDisplay" class="day-roboto">Day of Week</div>
-                </div>
-
-                <!-- Weekend / Holiday Banner -->
-                <div id="noSchoolBanner" class="no-school-banner" style="display: none;">
-                    <h2>NO SCHOOL TODAY</h2>
-                    <p id="noSchoolReason">Enjoy your break!</p>
-                </div>
-
-                <!-- Daily Block Schedule -->
-                <div id="scheduleContainer" class="schedule-container">
+            <!-- CENTER COLUMN: Date, Daily Schedule, Live Clock & Feature Groupings Below -->
+            <div class="center-column-stack">
+                <section class="card schedule-card">
                     
-                    <div class="schedule-grid">
-                        <div class="col-header">Block X</div>
-                        <div class="col-header">Period</div>
-                        <div class="col-header">Block Y</div>
-
-                        <!-- Period 1 -->
-                        <div class="class-cell">
-                            <span class="class-title">Foundations of Technology</span>
-                            <span class="class-room">1620 Lees</span>
-                        </div>
-                        <div class="period-num">1</div>
-                        <div class="class-cell">
-                            <span class="class-title">Adv. Science 3: ESS</span>
-                            <span class="class-room">1702 Hallisey</span>
-                        </div>
-
-                        <!-- Period 2 -->
-                        <div class="class-cell">
-                            <span class="class-title">Adv. Science 3: ESS</span>
-                            <span class="class-room">1702 Hallisey</span>
-                        </div>
-                        <div class="period-num">2</div>
-                        <div class="class-cell">
-                            <span class="class-title">Foundations of Technology</span>
-                            <span class="class-room">1620 Lees</span>
-                        </div>
-                        
-                        <!-- Period 3 -->
-                        <div class="class-cell">
-                            <span class="class-title">Algorithms &amp; Data Structures</span>
-                            <span class="class-room">1702 Hallisey</span>
-                        </div>
-                        <div class="period-num">3</div>
-                        <div class="class-cell">
-                            <span class="class-title">Adv. Science 4: Biology</span>
-                            <span class="class-room">2614 Yu</span>
-                        </div>
-
-                        <!-- Period 4 -->
-                        <div class="class-cell">
-                            <span class="class-title">Adv. Science 4: Biology</span>
-                            <span class="class-room">2614 Yu</span>
-                        </div>
-                        <div class="period-num">4</div>
-                        <div class="class-cell">
-                            <span class="class-title">Algorithms &amp; Data Structures</span>
-                            <span class="class-room">1702 Hallisey</span>
-                        </div>
+                    <!-- Auto-updating Date Header -->
+                    <div class="date-header">
+                        <!-- Date in Roboto Mono -->
+                        <div id="dateDisplay" class="date-mono">yyyy-mm-dd</div>
+                        <!-- Day of week in Roboto -->
+                        <div id="dayDisplay" class="day-roboto">Day of Week</div>
                     </div>
 
-                </div>
+                    <!-- Weekend / Holiday Banner -->
+                    <div id="noSchoolBanner" class="no-school-banner" style="display: none;">
+                        <h2>NO SCHOOL TODAY</h2>
+                        <p id="noSchoolReason">Enjoy your break!</p>
+                    </div>
 
-                <!-- Live 24-Hour Clock -->
-                <div id="timeDisplay" class="time-mono">00:00:00</div>
+                    <!-- Daily Block Schedule -->
+                    <div id="scheduleContainer" class="schedule-container">
+                        
+                        <div class="schedule-grid">
+                            <div class="col-header">Block X</div>
+                            <div class="col-header">Period</div>
+                            <div class="col-header">Block Y</div>
 
-            </section>
+                            <!-- Period 1 -->
+                            <div class="class-cell">
+                                <span class="class-title">Foundations of Technology</span>
+                                <span class="class-room">1620 Lees</span>
+                            </div>
+                            <div class="period-num">1</div>
+                            <div class="class-cell">
+                                <span class="class-title">Adv. Science 3: ESS</span>
+                                <span class="class-room">1702 Hallisey</span>
+                            </div>
+
+                            <!-- Period 2 -->
+                            <div class="class-cell">
+                                <span class="class-title">Adv. Science 3: ESS</span>
+                                <span class="class-room">1702 Hallisey</span>
+                            </div>
+                            <div class="period-num">2</div>
+                            <div class="class-cell">
+                                <span class="class-title">Foundations of Technology</span>
+                                <span class="class-room">1620 Lees</span>
+                            </div>
+                            
+                            <!-- Period 3 -->
+                            <div class="class-cell">
+                                <span class="class-title">Algorithms &amp; Data Structures</span>
+                                <span class="class-room">1702 Hallisey</span>
+                            </div>
+                            <div class="period-num">3</div>
+                            <div class="class-cell">
+                                <span class="class-title">Adv. Science 4: Biology</span>
+                                <span class="class-room">2614 Yu</span>
+                            </div>
+
+                            <!-- Period 4 -->
+                            <div class="class-cell">
+                                <span class="class-title">Adv. Science 4: Biology</span>
+                                <span class="class-room">2614 Yu</span>
+                            </div>
+                            <div class="period-num">4</div>
+                            <div class="class-cell">
+                                <span class="class-title">Algorithms &amp; Data Structures</span>
+                                <span class="class-room">1702 Hallisey</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Live 24-Hour Clock -->
+                    <div id="timeDisplay" class="time-mono">00:00:00</div>
+
+                </section>
+
+                <!-- Feature Groupings Card Below the Schedule -->
+                <section class="card feature-match-card">
+                    <h4 class="feature-match-heading">It's a good idea to work with the group in the other block who has the same features as you.</h4>
+                    <h4 class="feature-match-heading">In fact, you may be required to.</h4>
+
+                    <div class="feature-match-grid">
+                        <div class="feature-col-header"><b>Group from Block X</b></div>
+                        <div class="feature-col-header"><b>Feature</b></div>
+                        <div class="feature-col-header"><b>Group from Block Y</b></div>
+
+                        <div class="feature-group-val">X8</div>
+                        <div class="feature-name-val">Craters</div>
+                        <div class="feature-group-val">Y6</div>
+
+                        <div class="feature-group-val">X2</div>
+                        <div class="feature-name-val">Cryovolcanoes</div>
+                        <div class="feature-group-val">Y4</div>
+
+                        <div class="feature-group-val">X3</div>
+                        <div class="feature-name-val">Dunes</div>
+                        <div class="feature-group-val">Y7</div>
+
+                        <div class="feature-group-val">X4</div>
+                        <div class="feature-name-val">Geothermal Pools</div>
+                        <div class="feature-group-val">Y8</div>
+
+                        <div class="feature-group-val">X5</div>
+                        <div class="feature-name-val">Glaciers</div>
+                        <div class="feature-group-val">Y5</div>
+
+                        <div class="feature-group-val">X7</div>
+                        <div class="feature-name-val">Lava Tubes</div>
+                        <div class="feature-group-val">Y1</div>
+
+                        <div class="feature-group-val">X1</div>
+                        <div class="feature-name-val">Stream Beds</div>
+                        <div class="feature-group-val">Y2</div>
+
+                        <div class="feature-group-val">X6</div>
+                        <div class="feature-name-val">Volcanoes</div>
+                        <div class="feature-group-val">Y3</div>
+                    </div>
+                </section>
+            </div>
 
             <!-- RIGHT COLUMN: Group Y1 - Y8 Boxes -->
             <div id="blockYSideStack" class="groups-side-stack"></div>
@@ -134,6 +180,6 @@
     </div>
 
     <!-- External JavaScript -->
-    <script src="script.js?v=14.0"></script>
+    <script src="script.js?v=16.0"></script>
 </body>
 </html>
