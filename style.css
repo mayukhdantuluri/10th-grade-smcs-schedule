@@ -170,7 +170,7 @@ body {
 }
 
 /* ===========================================================================
-   Main Layout Grid: Left Group Column | Center Schedule | Right Group Column
+   Main Layout Grid: Left Group Column | Center Stack | Right Group Column
    =========================================================================== */
 .content-grid {
     display: grid;
@@ -182,6 +182,13 @@ body {
 }
 
 .groups-side-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+}
+
+.center-column-stack {
     display: flex;
     flex-direction: column;
     gap: 18px;
@@ -272,7 +279,6 @@ body {
     grid-template-columns: 1fr 60px 1fr;
     gap: 18px 10px;
     align-items: center;
-    margin-top: 20px;
 }
 
 .col-header {
@@ -306,7 +312,7 @@ body {
 /* 24-Hour Live Clock (DSEG7) */
 .time-mono {
     font-family: 'DSEG7', monospace !important;
-    font-size: 5rem;
+    font-size: 4.5rem;
     font-weight: bold;
     color: #ffffff;
     margin-top: 50px;
@@ -315,6 +321,44 @@ body {
         0 0 10px rgba(255, 26, 26, 0.9),
         0 0 20px rgba(255, 26, 26, 0.7),
         0 0 35px rgba(255, 26, 26, 0.5);
+}
+
+/* Feature Groupings Card Below Schedule */
+.feature-match-card {
+    text-align: center;
+    padding: 22px 20px;
+}
+
+.feature-match-heading {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 18px;
+}
+
+.feature-match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 10px 12px;
+    align-items: center;
+}
+
+.feature-col-header {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.feature-group-val {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.feature-name-val {
+    font-size: 0.98rem;
+    font-weight: 400;
+    color: #ffffff;
 }
 
 .no-school-banner {
@@ -341,7 +385,7 @@ body {
         grid-template-columns: 1fr;
     }
 
-    .schedule-card {
+    .center-column-stack {
         order: -1;
     }
     
@@ -409,6 +453,19 @@ body {
         font-size: 1.8rem;
         margin-top: 18px;
     }
+
+    .feature-match-heading {
+        font-size: 1rem;
+    }
+
+    .feature-col-header {
+        font-size: 0.98rem;
+    }
+
+    .feature-group-val,
+    .feature-name-val {
+        font-size: 0.88rem;
+    }
 }
 
 @media (max-width: 420px) {
@@ -455,5 +512,18 @@ body {
 
     .members-list {
         font-size: 0.85rem;
+    }
+
+    .feature-match-grid {
+        gap: 8px 6px;
+    }
+
+    .feature-col-header {
+        font-size: 0.86rem;
+    }
+
+    .feature-group-val,
+    .feature-name-val {
+        font-size: 0.8rem;
     }
 }
